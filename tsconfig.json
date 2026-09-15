@@ -1,0 +1,19 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/core" },
+    { "path": "packages/crawler-client" },
+    { "path": "packages/translation-client" },
+    { "path": "packages/city-location-client" },
+    { "path": "packages/desk-monitor" },
+    { "path": "packages/lexicon" },
+    { "path": "packages/field-collect" },
+    { "path": "packages/publish" },
+    { "path": "packages/translate" },
+    { "path": "packages/service" },
+    { "path": "packages/assistant" },
+    { "path": "packages/life-task" },
+    { "path": "apps/api" },
+    { "path": "apps/web" }
+  ]
+}

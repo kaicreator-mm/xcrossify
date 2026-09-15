@@ -1,0 +1,358 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../packages/core/src/store/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// 双时态事实卡：observed_at 是事实发生时间，recorded_at 是入库时间。
+// 修正 = 新卡 + 旧卡回填 superseded_by（append-only，无 update 除回填外）。
+//
+// P0-04：取代关系必须带自己的记录时间，否则后来记录的修正会泄漏进更早的 asOf
+// 语义（历史行上的可变字段被当前状态污染）。superseded_at 与 recorded_at 同一
+// 时间轴，取值 = 后继卡的 recorded_at（同一事务内写入，避免跨时钟比较）。
+// 加性迁移：旧行 superseded_at 为 NULL，含义是「取代事件的时间未知」——
+// 历史查询一律 fail-closed（不据此声称「当时已被取代」），见
+// packages/core/src/store/store.ts 的 asOf 投影说明。
+model FactCard {
+  id           String   @id // SHA-256(canonical payload)
+  subjectId    String   @map("subject_id")
+  type         String   // PRICE / RATE / ...
+  provenance   String   // OBSERVED / REPORTED / INFERRED
+  observedAt   DateTime @map("observed_at")
+  recordedAt   DateTime @default(now()) @map("recorded_at")
+  observerId   String   @map("observer_id")
+  location     Json?    // CardLocation
+  payload      Json     // CardPayload（按 type 的独立 schema）
+  evidence     Json     // Evidence[]
+  sourceRef    String?  @map("source_ref")
+  supersededBy String?  @map("superseded_by")
+  supersededAt DateTime? @map("superseded_at") // 取代事件的记录时间（双时态）
+
+  subject Subject @relation(fields: [subjectId], references: [id])
+
+  @@index([subjectId, observedAt])
+  @@index([subjectId, recordedAt])
+  @@map("fact_cards")
+}
+
+// 时间序列锚点：canonical 一经确定不再更改，命名漂移在这里被吸收。
+model Subject {
+  id                    String   @id
+  kind                  String
+  canonical             String
+  aliases               String[] // 只增不减
+  attrs                 Json     // kind 特有属性
+  verified              Boolean  @default(false)
+  freshnessOverrideDays Int?     @map("freshness_override_days")
+  createdAt             DateTime @default(now()) @map("created_at")
+
+  cards FactCard[]
+
+  @@unique([kind, canonical])
+  @@map("subjects")
+}
+
+// P0-02 前的存档表：内容身份与观测身份混在一行（id 既是内容哈希，capturedAt/
+// origin/meta 却只保留第一次采集的值）。迁移只做加法：本表原样保留、既有行不删不改，
+// core 读路径仍可把旧行当作「blob + 一条 capture」解析（见
+// packages/core/src/store/raw-identity.ts 的 legacyBlobOf / legacyCaptureOf）。
+// 新写入统一走 raw_blobs + raw_captures；本表冻结，不再接收新行。
+model RawSnapshot {
+  id          String   @id // SHA-256(content)
+  contentType String   @map("content_type")
+  bytes       Bytes
+  capturedAt  DateTime @map("captured_at")
+  origin      String
+  meta        Json
+
+  @@map("raw_snapshots")
+}
+
+// P0-02 内容身份：内容寻址的原始字节（铁律 11），无 delete / update。
+// 同一份字节无论在何时、被哪个来源采集，都只对应这一行。
+model RawBlob {
+  hash        String @id // SHA-256(bytes)
+  contentType String @map("content_type")
+  bytes       Bytes
+
+  captures RawCapture[]
+
+  @@map("raw_blobs")
+}
+
+// P0-02 观测身份：一次采集动作（谁/何时/从哪里取到这份内容）。
+// 相同字节的两次采集 = 两条 capture 指向同一个 blob；只增不减。
+model RawCapture {
+  id         String   @id // 采集 id（core 生成的 UUID；旧快照的观测 id = 旧快照 id）
+  blobHash   String   @map("blob_hash")
+  origin     String
+  capturedAt DateTime @map("captured_at")
+  metadata   Json
+
+  blob RawBlob @relation(fields: [blobHash], references: [hash], onDelete: Restrict)
+
+  @@index([blobHash, capturedAt])
+  @@map("raw_captures")
+}
+
+// 埋点事件（CLAUDE.md §7）：查询/翻译/无记录/内容访问，append-only。
+model TelemetryEvent {
+  id        String   @id @default(cuid())
+  kind      String   // QUERY / TRANSLATION / NO_RECORD / CONTENT_VIEW
+  payload   Json
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([kind, createdAt])
+  @@map("telemetry_events")
+}
+
+// P0-07 受限操作审计（通道二）：与产品分析的 telemetry_events 物理分表 ——
+// 原文/关联 ID 只允许落在本表，且只能经 AuditAccessGrant 授权读取
+// （契约见 packages/core/src/telemetry/audit.ts，实现见 PrismaAuditLog）。
+//
+// 边界元数据显式成列，不是部署注释：
+//   retention_days —— 每条事件自带的保留期；缺失/非法/超上限在写入前就被拒收；
+//   expires_at     —— event_at + retention_days，purgeExpired 的唯一依据；
+//   access_roles   —— 写入时的读取角色快照（事后审计「当时允许谁能读」；标量列表列
+//                     在 Postgres 侧可为 NULL，实现保证每次写入都落值）；
+//                     读取授权以 sink 当前边界为准，收紧后不回放旧行。
+// 敏感凭据（password/OTP/支付/护照/政务账号）在本表没有列位：白名单校验在
+// SQL 之前拒绝，连脏行都不会留下。
+//
+// 待人类隐私评审：保留天数取值与审计角色集合是占位决策（当前 90 / 30 与
+// OPS+PRIVACY_OFFICER），评审前不得作为最终合规依据。
+model OperationalAuditEvent {
+  id            String   @id @default(cuid())
+  kind          String // TRANSLATION_REQUEST / MONITOR_SKIP
+  eventAt       DateTime @map("event_at") // 事件发生时间（契约 at），读取侧原样回填
+  retentionDays Int      @map("retention_days")
+  expiresAt     DateTime @map("expires_at")
+  accessRoles   String[] @map("access_roles")
+  payload       Json // 受限内容（原文/URL/细节/关联 ID），字段形状由事件契约收敛
+  recordedAt    DateTime @default(now()) @map("recorded_at")
+
+  @@index([expiresAt])
+  @@index([kind, eventAt])
+  @@map("operational_audit_events")
+}
+
+// P0-01 处理台账：采集/处理链路的可持久化状态机。
+// 状态迁移规则由 packages/core/src/store/processing.ts 的 PROCESSING_TRANSITIONS 唯一收口，
+// 本表只是其持久化投影；终态（STORED/SKIPPED/FAILED_TERMINAL）记录不得原地改写。
+model ProcessingRecord {
+  key        String   @id // processingKeyOf(sourceId, rawHash) —— 幂等键
+  sourceId   String   @map("source_id")
+  rawHash    String   @map("raw_hash")
+  state      String   // RECEIVED / PROCESSING / STORED / SKIPPED / FAILED_RETRYABLE / FAILED_TERMINAL
+  attempts   Int      @default(0)
+  snapshotId String?  @map("snapshot_id")
+  cardId     String?  @map("card_id")
+  skipReason String?  @map("skip_reason")
+  failure    Json? // ProcessingFailure | null
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@index([sourceId, rawHash])
+  @@map("processing_records")
+}
+
+// ---------------------------------------------------------------------------
+// P1-06 任务域持久化（加性迁移，HIGH，人审门槛）
+//
+// 与已冻结契约的对应（本 schema 只是存储投影，词汇表全部收口在 @xcrossify/life-task）：
+//   user_contexts       ← context/dto.ts 的 USER_CONTEXT_DTO_SCHEMA（读取统一经
+//                         parseUserContextDto，写入前同样经该入口）；
+//   task_packs/steps    ← task/pack.ts 的 parseTaskPack + task/state.ts 的转移表
+//                         （步骤状态只是字符串列，合法性由转移函数裁决）；
+//   task_evidence_refs  ← evidence/ref.ts 的 EVIDENCE_REF_SCHEMA（只存引用与时刻，
+//                         证据本体仍在 core 存档/卡片）；
+//   其余五张表          ← task/repo/records.ts 的输入契约与跨字段不变量。
+//
+// 三条硬边界（人审决策点，详见任务报告）：
+//   1. 没有本地权威地点表：位置只有 LocationRef 三元组（provider + id + label），
+//      以 JSON 列存储；坐标 / 行政区划 / 地址主数据在 City Location Platform；
+//   2. 没有敏感数据列位：凭据类字段（password/OTP/支付凭据/护照件/政务账号）
+//      在所有任务表中都没有对应列；用户自由文本（纠错备注/协助摘要）只有
+//      长度受限的 note/summary 两处，写入前过隐私红线键名扫描（拒绝而非剥除）；
+//   3. 不存可推导状态：任务包没有 status/progress 列 —— 进度由
+//      summarizeTaskPack 在读取时现算；落库的状态只有步骤状态与
+//      提醒/纠错/协助请求自身的真实状态。
+//
+// 迁移只做加法：全部是新表，不触碰上方任何既有 core 表；不使用级联删除
+// （task_steps → task_packs 为 Restrict），证据/纠错/历史不因任何主行消失而被静默清除。
+// 用户身份是调用方给的稳定键（平台不持有账号体系），故主键一律是
+// (user_id, id) 复合键 —— 每条查询天生按用户收敛。
+// ---------------------------------------------------------------------------
+
+// 用户任务上下文：每用户一行，整行替换（最后写入者胜出 —— 上下文没有读改写，
+// 并发写不存在需要条件更新的中间态；upsert 由唯一主键兜底）。
+model UserContext {
+  userId            String    @id @map("user_id")
+  preferredLanguage String    @map("preferred_language")
+  nationality       String? // ISO 3166-1 alpha-2；可空 = 未提供
+  arrivalDate       DateTime? @map("arrival_date")
+  // LocationRef {provider, id, label?} —— 只有外部权威引用，无坐标/主数据
+  currentLocation   Json?     @map("current_location")
+  homeLocation      Json?     @map("home_location")
+  officeLocation    Json?     @map("office_location")
+  simState          String    @map("sim_state") // READINESS_STATES 词汇
+  simProviderLabel  String?   @map("sim_provider_label") // 运营商展示名，非凭据
+  paymentState      String    @map("payment_state") // READINESS_STATES 词汇
+  paymentMethods    String[]  @map("payment_methods") // PAYMENT_METHOD_KINDS 枚举，无卡号位
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  @@map("user_contexts")
+}
+
+// 任务包实例：pack.id 来自任务定义（如 first-72-hours），实例按用户区分。
+model TaskPack {
+  userId   String   @map("user_id")
+  id       String // 任务包定义 ID（parseTaskPack 校验，≤128）
+  version  Int // 创建时看到的定义版本（回溯用户看到的是哪一版）
+  titleKey String   @map("title_key") // 语言中性 key，无文案列
+  createdAt DateTime @default(now()) @map("created_at")
+
+  steps TaskStep[]
+
+  @@id([userId, id])
+  @@index([userId, createdAt])
+  @@map("task_packs")
+}
+
+// 任务步骤：状态只有 TODO/IN_PROGRESS/DONE/BLOCKED（词汇在 task/state.ts），
+// 迁移合法性由 transitionStepState 裁决，存储层只做条件更新（state 即并发闸门）。
+// blockedReason 仅 BLOCKED 非空，离开 BLOCKED 时随状态清空（不允许残值）。
+model TaskStep {
+  userId        String   @map("user_id")
+  packId        String   @map("pack_id")
+  id            String
+  order         Int // 1 起连续（validateTaskPack 强制）
+  titleKey      String   @map("title_key")
+  state         String // TASK_STEP_STATES 词汇
+  blockedReason String?  @map("blocked_reason")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  // Restrict：包行不许带着步骤被删（本仓储也不提供包删除）；无级联清除历史。
+  pack TaskPack @relation(fields: [userId, packId], references: [userId, id], onDelete: Restrict)
+
+  @@id([userId, packId, id])
+  @@index([userId, packId, state])
+  @@map("task_steps")
+}
+
+// 任务证据引用：只存「指向证据的引用 + 观测/过期时刻」，不复制证据内容。
+// stepId 为 NULL = 包级证据。行可整组替换（put 语义），单行无 update。
+model TaskEvidenceRef {
+  userId     String   @map("user_id")
+  id         String // 服务端生成（newRecordId）
+  packId     String   @map("pack_id")
+  stepId     String?  @map("step_id")
+  evidenceId String   @map("evidence_id") // core 卡片/存档/外部证据的稳定 ID
+  kind       String // EVIDENCE_KINDS 词汇
+  sourceRef  String   @map("source_ref") // 出处（URL/提供方引用），供人工复核
+  observedAt DateTime? @map("observed_at") // NULL = 时间不明（fail-closed，不当当前值）
+  expiresAt  DateTime? @map("expires_at")
+  labelKey   String?  @map("label_key") // 语言中性 key，无文案列
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@id([userId, id])
+  @@index([userId, packId, stepId])
+  @@index([userId, evidenceId])
+  @@map("task_evidence_refs")
+}
+
+// 保存的地点：只有 LocationRef 引用 + 用户标签（PRD §12.1 四类锚点）。
+model SavedPlace {
+  userId    String   @map("user_id")
+  id        String // 调用方幂等键或服务端生成
+  kind      String // SAVED_PLACE_KINDS 词汇
+  location  Json // LocationRef {provider, id, label?}
+  label     String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@id([userId, id])
+  @@index([userId, createdAt])
+  @@map("saved_places")
+}
+
+// 保存的联系人：用户明确保存的称呼 + 号码（P1-04 的号码校验收口，无凭据列）。
+model SavedContact {
+  userId      String   @map("user_id")
+  id          String
+  kind        String // SAVED_CONTACT_KINDS 词汇
+  label       String // 用户自己给的称呼（数据不是 UI 文案）
+  phoneNumber String   @map("phone_number")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@id([userId, id])
+  @@index([userId, createdAt])
+  @@map("saved_contacts")
+}
+
+// 提醒：账单/网络/证件到期（PRD §13、§28）。
+// 证件只存类别枚举（PASSPORT/VISA_OR_STAY/OTHER）—— 无证件号、无扫描件列位。
+// OPEN → COMPLETED / CANCELLED 一去不返（条件更新裁决，completedAt 只落一次）。
+model Reminder {
+  userId       String    @map("user_id")
+  id           String
+  kind         String // REMINDER_KINDS 词汇
+  label        String? // 用户自己的说明（可选）
+  documentType String?   @map("document_type") // 仅 DOCUMENT_EXPIRY 非空
+  dueAt        DateTime  @map("due_at")
+  status       String // OPEN / COMPLETED / CANCELLED
+  completedAt  DateTime? @map("completed_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  @@id([userId, id])
+  @@index([userId, status, dueAt])
+  @@map("reminders")
+}
+
+// 用户纠错（PRD §22）：append-only + 一次性复核结论（PENDING → CONFIRMED/DISMISSED），
+// 结论落地后不可原地改写（与 core T-106 同一立场），故无 updatedAt。
+// note ≤200 字符、写入前过隐私红线扫描；永不公开展示。
+model TaskCorrection {
+  userId     String    @map("user_id")
+  id         String
+  packId     String    @map("pack_id") // 纠错针对的任务包（= PRD taskRunId）
+  stepId     String?   @map("step_id")
+  reason     String // CORRECTION_REASONS 词汇
+  note       String?
+  status     String // PENDING / CONFIRMED / DISMISSED
+  createdAt  DateTime  @default(now()) @map("created_at")
+  resolvedAt DateTime? @map("resolved_at")
+
+  @@id([userId, id])
+  @@index([userId, status])
+  @@index([userId, packId])
+  @@map("task_corrections")
+}
+
+// 人工协助交接（PRD §23）：summary ≤1000、写入前过隐私红线扫描；
+// 不自动转发 UserContext —— location 只是可选 LocationRef，语言是可选枚举。
+// OPEN → IN_PROGRESS → CLOSED 前向迁移（CLOSED 终态，resolvedAt 只落一次）。
+model HelpRequest {
+  userId            String    @map("user_id")
+  id                String
+  packId            String?   @map("pack_id") // 可脱离任务直接求助
+  stepId            String?   @map("step_id")
+  summary           String // 用户用自己的话说的问题
+  location          Json? // LocationRef | null
+  preferredLanguage String?   @map("preferred_language") // SUPPORTED_LANGUAGES 词汇
+  status            String // OPEN / IN_PROGRESS / CLOSED
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+  resolvedAt        DateTime? @map("resolved_at")
+
+  @@id([userId, id])
+  @@index([userId, status])
+  @@map("help_requests")
+}

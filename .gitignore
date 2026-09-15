@@ -1,0 +1,49 @@
+# Build
+node_modules/
+dist/
+*.tsbuildinfo
+.data/
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Docker data
+docker-data/
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+
+# CodeGraph index
+.codegraph/
+
+# zip
+.zip
+.gz
+
+# Generated Prisma client (run `pnpm prisma:generate`)
+packages/core/src/store/generated/prisma/
+
+# Local packaging / validation artifacts
+.bootstrap/
+PACKING_MANIFEST.txt
+*.tar
+*.tar.gz
+*.tar.xz
+*.tar.zst
