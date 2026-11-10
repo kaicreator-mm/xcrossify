@@ -139,16 +139,29 @@
     },
     {
       "id": "CQ3",
-      "question": "Within HANDOFF_NE_COMPLETION, how does task completion is explicit confirmation after handoff, not url opening hold, and what evidence blocks the counterexample?",
+      "question": "What does the frozen Product PRD require for external App handoff versus user-confirmed task completion, and does the inspected First72 claim checker or generic TaskState test enforce that causal distinction?",
       "answerSource": {
-        "path": "packages/life-task/src/first-72-hours/checks.ts",
-        "blob": "df63d234d2175fd789a9afc79c88ea3c00d52de2"
+        "path": "docs/v0.2.0/PRD.md",
+        "blob": "6e255d8bf434723fd639a416f15ef7a811c2f35d"
       },
-      "counterexample": "External browser handoff is not service completed",
+      "counterexample": "Opening URL or setting TODO→IN_PROGRESS→DONE is not external action success; the cited First72 checker and TaskState unit fixtures have no external handoff receipt contract",
       "missingSourceVerdict": "UNKNOWN",
       "positiveFixture": "NOT_EXECUTED",
       "negativeFixture": "NOT_EXECUTED",
-      "independentReviewer": "NOT_ASSIGNED"
+      "independentReviewer": "NOT_ASSIGNED",
+      "relatedSourceRefs": [
+        {
+          "path": "packages/life-task/src/first-72-hours/checks.ts",
+          "blob": "df63d234d2175fd789a9afc79c88ea3c00d52de2",
+          "scope": "CLAIM_GROUNDING_NOT_HANDOFF_COMPLETION"
+        },
+        {
+          "path": "packages/life-task/tests/task-state.test.ts",
+          "blob": "04c765ec4e87aea54cca3a5f1591f6748882b29c",
+          "scope": "GENERIC_STATE_TRANSITIONS_NOT_EXTERNAL_COMPLETION"
+        }
+      ],
+      "sourceScope": "PRODUCT_REQUIREMENT_ONLY_RUNTIME_HANDOFF_TO_CONFIRMATION_NOT_PROVEN"
     }
   ],
   "external_domain_oracle": {
@@ -163,5 +176,11 @@
   },
   "status": "EARLY_AUTHOR_SIDE_B4_REPAIR_PENDING_INDEPENDENT_RECHECK",
   "formal_extraction_ready": false,
-  "note": "Claim sourceRef path evidence narrower after source read: missing code/test links cannot be inferred from an unrelated fixture; no product runtime or industry truths modified."
+  "note": "Claim sourceRef path evidence narrower after source read: missing code/test links cannot be inferred from an unrelated fixture; no product runtime or industry truths modified.",
+  "r13_author_source_repair": {
+    "finding": "XC-R13-01_HANDOFF_CQ3_WRONG_CHECKS_TS_SOURCE",
+    "status": "AUTHOR_SOURCE_SCOPE_REPAIR_NOT_INDEPENDENTLY_ACCEPTED",
+    "native_test": "NOT_RUN",
+    "formal_g1_g5_accepted": 0
+  }
 }
