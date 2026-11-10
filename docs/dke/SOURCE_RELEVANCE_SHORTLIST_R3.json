@@ -1,0 +1,498 @@
+{
+  "schema": "devkit/dke-relevant-source-shortlist-r3",
+  "date": "2026-11-11",
+  "project": "xcrossify",
+  "reference_source_revision": "90823b87c6c2197306d97cbe900bf5e32c3051cd",
+  "source_authority_warning": null,
+  "product_doc": {
+    "path": "docs/v0.2.0/PRD.md",
+    "blob": "6e255d8bf434723fd639a416f15ef7a811c2f35d"
+  },
+  "r1_representative_source_test_anchors": [
+    {
+      "path": "packages/life-task/src/first-72-hours/checks.ts",
+      "blob": "df63d234d2175fd789a9afc79c88ea3c00d52de2"
+    },
+    {
+      "path": "packages/life-task/tests/first-72-hours.test.ts",
+      "blob": "e50542be4180c352dd570bb4cbec44bf0824766f"
+    }
+  ],
+  "method": "Domain-related path keywords applied to pinned full Git tree; shortlist cap 36 per semantic context, with R1 anchored source/test validated by Blob",
+  "candidate_groups": [
+    {
+      "context_candidate": "First72",
+      "selector": "first.72|life.task|arrival|first72",
+      "matched_paths": 67,
+      "shortlist": [
+        {
+          "path": "packages/life-task/package.json",
+          "blob": "0b0195f6af5cde0aff54b555176a693d8f5b6b04",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/action-card/card.ts",
+          "blob": "3e497abd60757f1138ef730bca98c261777cc8f9",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/action-card/index.ts",
+          "blob": "eaef53ba56d8845f9e8ecf5cb8ff3b0eecae3ac5",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/action-card/schema.ts",
+          "blob": "f3a551ffd7f079a15e85c3486ddfcd22d32bdff4",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/constraints/constraint.ts",
+          "blob": "cab281ff95db71f0633e9b4833a01c44ab4ef1d3",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/constraints/index.ts",
+          "blob": "aa8591db9943aff3d36058e768f69900410c0c4b",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/context/dto.ts",
+          "blob": "2e9ab3cfe8de50738b9bbf23dda3592c24eec94f",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/context/index.ts",
+          "blob": "94756ee76decad2124a9beb88b15728d3b3dcd13",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/context/language.ts",
+          "blob": "bd74e1fccb1ff44f917d2204970c2a595a9de3a7",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/context/location-ref.ts",
+          "blob": "c82746b45050063fe95c00450d0780c979460d83",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/context/user-context.ts",
+          "blob": "ecf1c093fc25a8cddf5b7736e831ccf36abe8180",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/evidence/freshness.ts",
+          "blob": "b14a01208f23c56440e35f167f8d821b6d9db944",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/evidence/index.ts",
+          "blob": "fa7a593863759d9468676037d952273af6aa0749",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/evidence/ref.ts",
+          "blob": "6e087d56ee7563eb2854083d2ab156fdd0521e80",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/evidence/requirement.ts",
+          "blob": "d6fd479e5ebed694f70eaac62bcae0c9165c1502",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/first-72-hours/action-cards.ts",
+          "blob": "af05df115f4fed35d56294bf65352bf5f492fb50",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/first-72-hours/checks.ts",
+          "blob": "df63d234d2175fd789a9afc79c88ea3c00d52de2",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/first-72-hours/communicate.ts",
+          "blob": "3c293ba67929c561a3422a9ca9db47db6ed62afc",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/first-72-hours/current-situation.ts",
+          "blob": "3dd48ad0b4a75fa829f1ebf6b2bea11d0b104937",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/first-72-hours/definition.ts",
+          "blob": "c4ca2f4f039c24596c832e783155449042f995d0",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/first-72-hours/evidence.ts",
+          "blob": "5d48f727194c65b84b1322a6f62c1bad024ed969",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/first-72-hours/get-connected.ts",
+          "blob": "994646aa385f356944a2563ea38b72738d271676",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/first-72-hours/get-to-destination.ts",
+          "blob": "a12769b34ca61b95c10960e2a8e34e78e57503bf",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/first-72-hours/ids.ts",
+          "blob": "a24dd89705f3c0104acb99e6a3e81a4573c8f0e0",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/first-72-hours/index.ts",
+          "blob": "e09f2c952d24c51fd1f1c9235da187f610f2e43f",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/first-72-hours/money.ts",
+          "blob": "c67a239249ff10465c05ce63c023d790ef74eaf6",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/first-72-hours/pack.ts",
+          "blob": "d82d109ea672553ffcc3b3cbe5102d95a4b60696",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/first-72-hours/prerequisites.ts",
+          "blob": "425f3dd1cc1959dae192b0ba6239ab4fe1af7403",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/first-72-hours/routing.ts",
+          "blob": "f4fbab2156c8372cceda4006eb2d2f75fa2d508b",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/index.ts",
+          "blob": "c922616f7a3786b2c99a604bb79317c44c6ec532",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/resident-essentials/housing-bills-definition.ts",
+          "blob": "52bf4e6a9d258e52dc5e7e3539b6b82891c50bd2",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/resident-essentials/housing-bills.ts",
+          "blob": "324af8a6a1d48d8b3449c50bb32f9b3f2667debf",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/resident-essentials/index.ts",
+          "blob": "b580de9fa873aa6938421c10c9a96830eaf97578",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/scenarios/index.ts",
+          "blob": "7339134b0c0cc892874a0383e4b562ffbd97afd8",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/task/index.ts",
+          "blob": "07c3d762d30370519b56378ca60181d3bb6a9e6c",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/task/pack.ts",
+          "blob": "d3548e5d90b53e71bdd6af86415755c6aec4517f",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        }
+      ]
+    },
+    {
+      "context_candidate": "ResidentEssentials",
+      "selector": "resident|essential|service",
+      "matched_paths": 17,
+      "shortlist": [
+        {
+          "path": "docs/SPEC-translation-service.md",
+          "blob": "43fe4dc0be8f8e712ce318d2eb97d28d14b29ee1",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/resident-essentials/housing-bills-definition.ts",
+          "blob": "52bf4e6a9d258e52dc5e7e3539b6b82891c50bd2",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/resident-essentials/housing-bills.ts",
+          "blob": "324af8a6a1d48d8b3449c50bb32f9b3f2667debf",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/src/resident-essentials/index.ts",
+          "blob": "b580de9fa873aa6938421c10c9a96830eaf97578",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/life-task/tests/resident-essentials-housing-bills.test.ts",
+          "blob": "ae0140ceff90e3604759ec4f4865e5febd3c7b1c",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/service/package.json",
+          "blob": "57a18f14ac96f9719a9c427c59488b8a653059af",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/service/src/checklist.ts",
+          "blob": "b1dc127e65fe5bb8d46ef2f640128b9091792048",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/service/src/escort.ts",
+          "blob": "9d407ad9d75cf18111bf4a633b6d242779bab6e5",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/service/src/index.ts",
+          "blob": "de918d7972fc0a046ddffd967a463a1e7817034b",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/service/src/lead-tracker.ts",
+          "blob": "86fc221e23d67488dfab8924d77ba6733e2656be",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/service/src/lead.ts",
+          "blob": "77f1c50276f6e3f8639ebffac72be2af02b30235",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/service/src/trip-planner.ts",
+          "blob": "bcba99bce08df4517be9f1c981813364bd5ecac1",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/service/src/trip-report.ts",
+          "blob": "601ac75ee399d039ee0fc406ad3e5549813f8ea2",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/service/tests/escort.test.ts",
+          "blob": "136bbb97242d787b17cea7de3697715491cc0bed",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/service/tests/report-lead.test.ts",
+          "blob": "74e1365525ddd383bfe3461a7513c23eb9a35f9e",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/service/tests/trip-planner.test.ts",
+          "blob": "63440dc357856b496f8f18fcae5fa7e37544b1d5",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/service/tsconfig.json",
+          "blob": "39a2a076fb6e4337128ed531ed63524f7b05da47",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        }
+      ]
+    },
+    {
+      "context_candidate": "ActionEvidence",
+      "selector": "evidence|claim|constraint|action|progress|pack",
+      "matched_paths": 246,
+      "shortlist": [
+        {
+          "path": "apps/api/package.json",
+          "blob": "f299ef1c7ba61de02477fc8042e70b27b6ad4523",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "apps/web/app/i18n/action-keys.ts",
+          "blob": "ecac77a713f346d812efec1a85a692635f707a0c",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "apps/web/package.json",
+          "blob": "c10d1bf979fe403f4d4eacdea948ca20fed722bb",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "docs/tasks/v0.2.0/TASK_PACK.md",
+          "blob": "dbcce558a5adb26902bc39556da9f13ab98acb03",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "docs/v0.2.0/L2_ARCHITECTURE_EVIDENCE.md",
+          "blob": "e4ed0c11a65e3116ebb27e52cff410adf5d9b423",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "docs/v0.2.0/L3_IMPLEMENTATION_EVIDENCE.md",
+          "blob": "b71807341e2801cb5293ba2a3769bd5da0faf296",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "package.json",
+          "blob": "78ae3203c4658886f362dab2b7b960e28a044541",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/assistant/package.json",
+          "blob": "fa98ff2f813f511a8dfd3222e59e7c529ed1cb9a",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/assistant/src/index.ts",
+          "blob": "506691342db6f589d9f2bf11b658dd29a474205d",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/assistant/tests/assistant.test.ts",
+          "blob": "ce60c9b538e48efbbf3a6db9b65cf45418883c81",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/assistant/tsconfig.json",
+          "blob": "39a2a076fb6e4337128ed531ed63524f7b05da47",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/city-location-client/package.json",
+          "blob": "66ea259e13ec2175af9249804afbebeadc8e36d7",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/city-location-client/src/client.ts",
+          "blob": "0864fa8a0e68f682157d586c2c65d16b2cc1be8f",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/city-location-client/src/clp-schema.ts",
+          "blob": "5e2af1d921e86fe35ba6b203b0978248cc343d61",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/city-location-client/src/contract.ts",
+          "blob": "3f21c5efa242cb3da99a6ce8591ce904e3cdc35e",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/city-location-client/src/errors.ts",
+          "blob": "ba143d5532847ea8950743fe75df0cbb44760c8a",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/city-location-client/src/fake.ts",
+          "blob": "eb82058b78e1e3b6bf570f46b2966400219321cf",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/city-location-client/src/index.ts",
+          "blob": "f7f2c1e630f8364f0fd447e55587af280ffc8c8e",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/city-location-client/src/requests.ts",
+          "blob": "a97d51451a47f4991f8bcfa67fca97b0ceeda763",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/city-location-client/src/schema.ts",
+          "blob": "a356282a4b413cf01ca58da31ca059e31a0ca733",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/city-location-client/tests/contract-capabilities.test.ts",
+          "blob": "7ae0d0e03b00a588fef28a1b506d7c60fa787307",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/city-location-client/tests/contract-errors.test.ts",
+          "blob": "186d3a24e276dd6454c65bc833f88a36a3f526f7",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/city-location-client/tests/contract-resolve.test.ts",
+          "blob": "baa1151679f9eb2f2d90c7dd04fe645608691dd1",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/city-location-client/tests/fake-semantics.test.ts",
+          "blob": "02d01602044de6bb1745d2d70978ccf8fbc487c8",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/city-location-client/tests/fixtures/clp-contract-v1.ts",
+          "blob": "5b646d751152e3730b5e129545f8b60b0df9b7b1",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/city-location-client/tests/helpers.ts",
+          "blob": "046a39438d6ee1660576d9dd7349433d85f4f7c2",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/city-location-client/tsconfig.json",
+          "blob": "5ee9c865bc2649f391181071d4c52bffef71c7d2",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/core/package.json",
+          "blob": "3326e1fda79799fe976a0315446338c0560093c9",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/core/src/address/card.ts",
+          "blob": "1878eed11080bf67250a61de140f7127aad327a5",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/core/src/anchor/validate.ts",
+          "blob": "c0289f6aa6e89a192c64cd8167c87a2977ec5a24",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/core/src/correction/queue.ts",
+          "blob": "153af3381db552a609004454aa8b10548e405adb",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/core/src/derived/coordinate.ts",
+          "blob": "a577ea5ed618b3a8d2ff6c874e226c79cf558a02",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/core/src/derived/memory-derived-store.ts",
+          "blob": "facc454bb2b07b2a8ddcb6aba58c995fefbabc2e",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/core/src/derived/state.ts",
+          "blob": "7b7178a7b51c4158099fecc2664f7e2950ade07a",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/core/src/freshness/label.ts",
+          "blob": "b4c20f8d0b5ada09e8e62b2b9d65858b03b0a38f",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        },
+        {
+          "path": "packages/core/src/freshness/policy.ts",
+          "blob": "57a3b4caabd3dc0293ddd22e01cbddeb1d8a344f",
+          "review": "NOT_READ_CONTENT_BY_THIS_CATALOG"
+        }
+      ]
+    }
+  ],
+  "scope": "SC02_KNOWLEDGE_RELEVANCE_CANDIDATE",
+  "limitations": [
+    "Heuristic path matches are not content-reviewed",
+    "Some relevant business code may lack keywords",
+    "External domain sources/permission not yet admitted",
+    "Source version drift is reviewed separately"
+  ],
+  "qualification": "NOT_INDEPENDENTLY_ACCEPTED"
+}
