@@ -73,18 +73,13 @@
         "path": "docs/v0.2.0/PRD.md",
         "blob": "6e255d8bf434723fd639a416f15ef7a811c2f35d"
       },
-      "code": {
-        "path": "packages/life-task/src/first-72-hours/checks.ts",
-        "blob": "df63d234d2175fd789a9afc79c88ea3c00d52de2"
-      },
-      "test": {
-        "path": "packages/life-task/tests/first-72-hours.test.ts",
-        "blob": "e50542be4180c352dd570bb4cbec44bf0824766f"
-      },
-      "positive_witness": "SOURCE_PATH_AND_TEST_DEFINITION_PRESENT_NOT_EXECUTED",
+      "code": null,
+      "test": null,
+      "positive_witness": "PRD_REQUIREMENT_ONLY_NOT_SOURCE_TEST_CORRELATED",
       "negative_proposal": "External browser handoff is not service completed",
-      "review_state": "BOUNDED_SOURCE_OBSERVATION",
-      "professional_domain_fact": "NOT_ASSERTED"
+      "review_state": "UNVERIFIED_EXTERNAL_HANDOFF_VS_EXPLICIT_COMPLETION_SEAM",
+      "professional_domain_fact": "NOT_ASSERTED",
+      "source_gap": "first-72-hours/checks.ts and its tests evaluate per-Claim evidence/freshness; they do not enforce the separate external handoff→user-confirmed completion lifecycle. task-state.test.ts covers legal TODO→IN_PROGRESS→DONE transitions, but not verified external service completion versus URL opening."
     }
   ],
   "unreviewed": [
@@ -94,5 +89,11 @@
     "Runtime/real device E2E not claimed"
   ],
   "qualified_gates": "PENDING_REVIEW",
-  "preparation_value": "SC03_BOUNDED_MATRIX_NOW_HAS_3_CONCRETE_ROWS"
+  "preparation_value": "SC03_BOUNDED_MATRIX_NOW_HAS_3_CONCRETE_ROWS",
+  "author_side_b4": {
+    "review_id": 5847342084,
+    "independent": false,
+    "repair_scope": "Align claim/test source bounds to source-first B4 author COMMENT review; no product runtime/source edits",
+    "result": "AUTHOR_DOC_CORRECTION_NEEDS_INDEPENDENT_REVIEW"
+  }
 }
