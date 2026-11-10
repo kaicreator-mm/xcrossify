@@ -1,0 +1,212 @@
+{
+  "schema": "devkit/dke-project-knowledge-pilot-r0",
+  "project": "xcrossify",
+  "as_of": "2026-11-11",
+  "authority_issue": "https://github.com/kaicreator-mm/devkit/issues/7",
+  "preparation_issue": "https://github.com/kaicreator-mm/devkit/issues/5",
+  "method_issue": "https://github.com/kaicreator-mm/domain-forge/issues/209",
+  "classification": "BOUNDED_SOURCE_FIRST_AUTHOR_CANDIDATE_NOT_INDEPENDENTLY_QUALIFIED",
+  "source_provenance": {
+    "source_revision": "90823b87c6c2197306d97cbe900bf5e32c3051cd",
+    "preparation_pr_head": "aa1addebecfbf46779758fd35f4940235de2af1e",
+    "packet_git_blob": "692ba651cf25d33d6c1c8f332457e53dfbef968a",
+    "handoff_git_blob": "f5fb4113a802bba060dbfe2ccc69def20a7167f0",
+    "source_refs": [
+      {
+        "path": "docs/v0.2.0/PRD.md",
+        "blob": "6e255d8bf434723fd639a416f15ef7a811c2f35d",
+        "kind": "PROJECT_POLICY"
+      },
+      {
+        "path": "packages/life-task/src/first-72-hours/checks.ts",
+        "blob": "df63d234d2175fd789a9afc79c88ea3c00d52de2",
+        "kind": "IMPLEMENTATION_BEHAVIOR"
+      },
+      {
+        "path": "packages/life-task/src/first-72-hours/pack.ts",
+        "blob": "d82d109ea672553ffcc3b3cbe5102d95a4b60696",
+        "kind": "IMPLEMENTATION_BEHAVIOR"
+      },
+      {
+        "path": "packages/life-task/src/first-72-hours/action-cards.ts",
+        "blob": "af05df115f4fed35d56294bf65352bf5f492fb50",
+        "kind": "IMPLEMENTATION_BEHAVIOR"
+      },
+      {
+        "path": "packages/life-task/src/first-72-hours/evidence.ts",
+        "blob": "5d48f727194c65b84b1322a6f62c1bad024ed969",
+        "kind": "IMPLEMENTATION_BEHAVIOR"
+      },
+      {
+        "path": "packages/life-task/src/task/state.ts",
+        "blob": "cf530ab8a75c734c8bb46b7529c5fca793e29760",
+        "kind": "IMPLEMENTATION_BEHAVIOR"
+      },
+      {
+        "path": "packages/life-task/tests/first-72-hours.test.ts",
+        "blob": "e50542be4180c352dd570bb4cbec44bf0824766f",
+        "kind": "TEST_DEFINITION_NOT_EXECUTION"
+      },
+      {
+        "path": "packages/life-task/tests/task-state.test.ts",
+        "blob": "04c765ec4e87aea54cca3a5f1591f6748882b29c",
+        "kind": "TEST_DEFINITION_NOT_EXECUTION"
+      }
+    ]
+  },
+  "knowledge_scope": {
+    "included": "First72 foreign arrival tasks, per-claim evidence/freshness, readiness, handoff versus user-verified completion",
+    "excluded": "Authoritative Myanmar live regulation, real provider availability, CLP place facts, generalized cross-app verified task completion, OS effect execution"
+  },
+  "claim_assessments": [
+    {
+      "id": "XC01",
+      "kind": "IMPLEMENTATION_BEHAVIOR",
+      "status": "BOUNDED_TEXT_CORROBORATION_ONLY",
+      "scoped_statement": "evaluateFirst72Claims returns individual per-claim failures and failingClaimIds without short-circuiting; a failed optional-evidence claim must not imply unrelated claims individually failed.",
+      "source_paths": [
+        "packages/life-task/src/first-72-hours/checks.ts",
+        "packages/life-task/tests/first-72-hours.test.ts"
+      ],
+      "counterexample": "aggregate report.ok=false cannot be used as all-claim rejection when only one unrelated optional claim failed",
+      "needs": [
+        "Run controlled two-claim mixed success/failure fixture",
+        "Check UI consumer filters by claims/failingClaimIds rather than only aggregate ok"
+      ]
+    },
+    {
+      "id": "XC02",
+      "kind": "IMPLEMENTATION_BEHAVIOR_AND_PROJECT_POLICY",
+      "status": "BOUNDED_TEXT_CORROBORATION_ONLY",
+      "scoped_statement": "First72 evidence requirements pin limited freshness ranges (e.g. MONEY RATE <=2d, SITUATION <=1d) and test definitions include stale/unknown evidence negatives; neither asserts actual Myanmar live truth.",
+      "source_paths": [
+        "packages/life-task/src/first-72-hours/evidence.ts",
+        "packages/life-task/src/first-72-hours/checks.ts",
+        "packages/life-task/tests/first-72-hours.test.ts"
+      ],
+      "counterexample": "A fresh timestamp on untrusted or wrong-location source cannot establish applicability or legal validity",
+      "needs": [
+        "Execute source-kind/time/location mismatch fixtures",
+        "Review consumer's currentness display and external provenance/rights"
+      ]
+    },
+    {
+      "id": "XC03",
+      "kind": "PROJECT_POLICY_WITH_UNVERIFIED_IMPLEMENTATION_SEAM",
+      "status": "DOC_CODE_TEST_GAP_OPEN",
+      "scoped_statement": "Product intends user-controlled completion. createFirst72TaskPack starts all five steps TODO; derived context readiness and OPEN_URL do not themselves set DONE. A MARK_COMPLETE card is a separate explicit action template, but this does not yet prove user confirmation/effective external service completion at the runtime integration boundary.",
+      "source_paths": [
+        "docs/v0.2.0/PRD.md",
+        "packages/life-task/src/first-72-hours/pack.ts",
+        "packages/life-task/src/first-72-hours/action-cards.ts",
+        "packages/life-task/src/task/state.ts",
+        "packages/life-task/tests/task-state.test.ts"
+      ],
+      "counterexample": "OPEN_URL is fired and application marks DONE without a user confirmation event; generic state transition tests do not establish event origin",
+      "needs": [
+        "Review actual UI/action dispatcher and completion persistence implementation",
+        "Run opened-url-without-confirmation negative",
+        "Owner decide confirmation/effect interpretation and external handoff scope"
+      ]
+    }
+  ],
+  "relation_candidate": {
+    "id": "R-XC-01",
+    "subject": "First72.ActionCard.Handoff",
+    "predicate": "does_not_imply",
+    "object": "TaskStep.UserConfirmedCompletion",
+    "authority": "XCrossify owns task/step policy; CLP owns place facts; external app/service owns actual service outcomes",
+    "status": "PROJECT_POLICY_CANDIDATE_WITH_RUNTIME_SEAM_OPEN",
+    "source_paths": [
+      "docs/v0.2.0/PRD.md",
+      "packages/life-task/src/first-72-hours/pack.ts",
+      "packages/life-task/src/first-72-hours/action-cards.ts"
+    ]
+  },
+  "element_strategy_candidates": [
+    {
+      "id": "A",
+      "root": "ForeignArrivalFirst72",
+      "children": [
+        "TaskIntentAndPrerequisite",
+        "EvidenceScopedClaim",
+        "ExternalHandoff",
+        "UserConfirmedTaskCompletion"
+      ],
+      "global_semantic_element": null,
+      "ownership": [
+        "EvidenceScopedClaim owns freshness/negative CQ",
+        "ExternalHandoff cannot automatically own completion",
+        "Completion owns confirmed event and correction history"
+      ],
+      "status": "STRUCTURAL_PROPOSAL"
+    },
+    {
+      "id": "B",
+      "root": "ForeignLifeTask",
+      "children": [
+        "First72EntryPlan",
+        "ScopedClaimsAndApplicability"
+      ],
+      "separate_contexts": [
+        "EvidenceAndFreshness",
+        "ExternalActionHandoff",
+        "CompletionConfirmation"
+      ],
+      "global_semantic_element": "HandoffDoesNotImplyCompletion (conditional after cross-Context negative proof)",
+      "ownership": [
+        "Independent Currentness authority stays with evidence provider",
+        "No generalized completion invariant without demonstrated shared applicability"
+      ],
+      "status": "COMPETING_PROPOSAL_UNQUALIFIED"
+    }
+  ],
+  "cq_worklist": [
+    {
+      "id": "CQ1",
+      "owner_candidate": "EvidenceScopedClaim",
+      "positive": "one optional missing evidence causes only affected claim to fail, unaffected claim remains eligible",
+      "negative": "aggregate report false causes all independently passing claims to be suppressed",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "CQ2",
+      "owner_candidate": "EvidenceAndFreshness",
+      "positive": "fresh source with matching kind, scope and provenance is eligible within declared context",
+      "negative": "unknown observedAt or expired RATE/SITUATION or mismatched location is not presented as current",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "CQ3",
+      "owner_candidate": "CompletionConfirmation",
+      "positive": "explicit user confirmation after external handoff is linked to correct step/effect boundary",
+      "negative": "OPEN_URL/LOCATION handoff alone must not transition from TODO or IN_PROGRESS to DONE",
+      "status": "NOT_EXECUTED"
+    }
+  ],
+  "incremental_invalidation_proposal": {
+    "changes": [
+      "evidence freshness maxAgeDays/source kind/location applicability",
+      "First72 claim composition/aggregate report consumer mapping",
+      "task state transitions or action dispatcher MARK_COMPLETE/OPEN_URL"
+    ],
+    "candidate_stale": [
+      "XC01/XC02/XC03",
+      "R-XC-01",
+      "per-claim validators/hand-off ownership",
+      "CQ1/CQ2/CQ3"
+    ],
+    "reverse_dependency_validation": "NOT_RUN"
+  },
+  "qualification": {
+    "formal_preparation_G5_accepted": false,
+    "independent_source_critic": "NOT_RUN",
+    "native_negative_tests_run": false,
+    "owner_review_decision": "NOT_RUN",
+    "external_oracle": "NOT_ASSIGNED",
+    "source_rights": "UNKNOWN_EXTERNAL_ONLY_FIRST_PARTY_SCOPED",
+    "sap_qualified": false,
+    "dis_handoff": "NOT_ALLOWED"
+  },
+  "next_action": "Independent source-first Critic must read actual user action dispatcher and differentiate MARK_COMPLETE intent from confirmed service completion; run CQ3 negative. Also run focused per-claim optional-evidence and stale-policy fixtures. Repair same PR and record exact-SHA receipts; do not promote to SAP."
+}
