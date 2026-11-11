@@ -5,7 +5,7 @@
   "authority_issue": "https://github.com/kaicreator-mm/devkit/issues/7",
   "preparation_issue": "https://github.com/kaicreator-mm/devkit/issues/5",
   "method_issue": "https://github.com/kaicreator-mm/domain-forge/issues/209",
-  "classification": "BOUNDED_FIRST72_XC01_CQ_NEGATIVE_TEST_DEFINITIONS_NATIVE_NOT_RUN",
+  "classification": "BOUNDED_FIRST72_XC01_NATIVE_33_OF_33_PASS_XC03_RUNTIME_SEAM_PENDING",
   "source_provenance": {
     "source_revision": "90823b87c6c2197306d97cbe900bf5e32c3051cd",
     "preparation_pr_head": "aa1addebecfbf46779758fd35f4940235de2af1e",
@@ -78,7 +78,7 @@
     {
       "id": "XC01",
       "kind": "IMPLEMENTATION_BEHAVIOR",
-      "status": "BOUNDED_SOURCE_WITH_TWO_INDEPENDENCE_TEST_DEFINITIONS_NATIVE_NOT_RUN",
+      "status": "XC01_TWO_NEGATIVE_DEFINITIONS_NATIVE_33_OF_33_PASS",
       "scoped_statement": "evaluateFirst72Claims returns individual per-claim failures and failingClaimIds without short-circuiting; a failed optional-evidence claim must not imply unrelated claims individually failed.",
       "source_paths": [
         "packages/life-task/src/first-72-hours/checks.ts",
@@ -183,7 +183,7 @@
       "owner_candidate": "EvidenceScopedClaim",
       "positive": "one optional missing evidence causes only affected claim to fail, unaffected claim remains eligible",
       "negative": "aggregate report false causes all independently passing claims to be suppressed",
-      "status": "TWO_SCOPED_NEGATIVE_DEFINITIONS_COMMITTED_NATIVE_NOT_RUN",
+      "status": "TWO_SCOPED_NEGATIVE_DEFINITIONS_NATIVE_33_OF_33_PASS",
       "evidence_test_blob": "54047f81b7d104a5f5e61331934a7f68b4a51d79"
     },
     {
@@ -218,12 +218,34 @@
   "qualification": {
     "formal_preparation_G5_accepted": false,
     "independent_source_critic": "NOT_RUN",
-    "native_negative_tests_run": false,
+    "native_negative_tests_run": true,
     "owner_review_decision": "NOT_RUN",
     "external_oracle": "NOT_ASSIGNED",
     "source_rights": "UNKNOWN_EXTERNAL_ONLY_FIRST_PARTY_SCOPED",
     "sap_qualified": false,
-    "dis_handoff": "NOT_ALLOWED"
+    "dis_handoff": "NOT_ALLOWED",
+    "native_tests_executed": true,
+    "native_scope": "XC01_REQUIRED_CLAIM_ISOLATION_AND_OPTIONAL_EVIDENCE_NONBLOCKING_ONLY"
   },
-  "next_action": "Execute focused native pnpm/vitest for packages/life-task/tests/first-72-hours.test.ts at final exact SHA and source-first independent K4 review; inspect actual UI/action dispatcher, not only library reports, for claim suppression and OPEN_URL ≠ DONE. Repair confirmed defect in same PR. Owner external outcome semantics and upstream #5 G5 remain pending; K5 not qualified."
+  "next_action": "Do not rerun XC01 native. Complete XC03 by source-first tracing actual UI/action dispatcher and persistence for OPEN_URL vs explicit MARK_COMPLETE; add/run only focused negative if required. Owner external outcome semantics and source rights remain UNKNOWN.",
+  "native_execution": {
+    "state": "PARTIAL_NATIVE_PASS",
+    "tested_exact_head": "de54aebc2bdbb6f14c19daa733750c3ee22525a3",
+    "receipt": "https://github.com/kaicreator-mm/xcrossify/pull/3#issuecomment-6784432626",
+    "environment": "Windows Git Bash, Node 24.21.0, pnpm 11.20.0",
+    "prerequisite": "pnpm prisma:generate EXIT=0 in fresh worktree",
+    "focused": "pnpm test packages/life-task/tests/first-72-hours.test.ts: 33/33 PASS EXIT=0",
+    "typecheck": "pnpm typecheck EXIT=0",
+    "full": "1425 PASS / 96 SKIP, EXIT=0",
+    "command_caveat": "pnpm 11 forwards -- to script; use pnpm test <file> without -- for filtering",
+    "independent": "NOT_RUN",
+    "owner": "NOT_RUN",
+    "remaining": "XC03 actual UI/action dispatcher OPEN_URL -> persisted DONE not audited"
+  },
+  "evidence_sync": {
+    "source_candidate_updated_from_native_receipt": true,
+    "tested_exact_head": "de54aebc2bdbb6f14c19daa733750c3ee22525a3",
+    "source_and_test_blobs_unchanged": true,
+    "scope": "DOCS_ONLY_QUALIFICATION_RECEIPT_SYNC"
+  }
 }
