@@ -5,7 +5,7 @@
   "authority_issue": "https://github.com/kaicreator-mm/devkit/issues/7",
   "preparation_issue": "https://github.com/kaicreator-mm/devkit/issues/5",
   "method_issue": "https://github.com/kaicreator-mm/domain-forge/issues/209",
-  "classification": "BOUNDED_FIRST72_XC01_NATIVE_33_PASS_XC05_CARD_PRESENTATION_ELIGIBILITY_PROJECTION_DEFINED_NOT_RUN",
+  "classification": "BOUNDED_FIRST72_XC01_33_AND_XC05_26_NATIVE_SCOPED_PASS_XC03_REAL_COMPLETION_PENDING",
   "source_provenance": {
     "source_revision": "90823b87c6c2197306d97cbe900bf5e32c3051cd",
     "preparation_pr_head": "aa1addebecfbf46779758fd35f4940235de2af1e",
@@ -266,7 +266,7 @@
       "owner_candidate": "ActionCardCurrentnessProjection",
       "positive": "API assembly presents only Domain-evaluated currentness as a boolean; BOUND MARK_COMPLETE may be displayed but never automatically mutates a task state; valid domain evidence can be re-evaluated against request-time now",
       "negative": "PLACEHOLDER (including no external RATE number) falsely appears presentable just because an action kind is syntactically valid; a visible OPEN_URL or MARK_COMPLETE card is treated as a persisted user click or completion permission",
-      "status": "API_PROJECTION_AND_TWO_SOURCE_TEST_ASSERTIONS_COMMITTED_NATIVE_NOT_RUN",
+      "status": "SCOPED_TECHNICAL_NATIVE_RECEIPT_AVAILABLE_FORMAL_CQ_ORACLE_NOT_GRANTED",
       "source": "apps/api/src/task-assemble.ts",
       "source_blob": "7225e9ab536484b9d2697d762ae3d3934034a7e9",
       "test": "apps/api/tests/task-composition.test.ts",
@@ -298,8 +298,8 @@
     "sap_qualified": false,
     "dis_handoff": "NOT_ALLOWED",
     "native_tests_executed": true,
-    "native_scope": "XC01_REQUIRED_CLAIM_ISOLATION_AND_OPTIONAL_EVIDENCE_NONBLOCKING_ONLY",
-    "native_unrun_scope": "XC05_API_ASSEMBLY_CURRENTNESS_PROJECTION_AND_API_INTEGRATION_NEGATIVES"
+    "native_scope": "XC01_33_NATIVE_PLUS_XC05_26_NATIVE_SCOPED",
+    "native_unrun_scope": "XC03_REAL_WEB_ACTION_DISPATCH_PERSISTED_DONE_AND_OWNER_POLICY"
   },
   "next_action": "Run pnpm test apps/api/tests/task-composition.test.ts + pnpm typecheck at exact new PR head; review server-projected presentableAsCurrent from original Domain code, then implement P4-05 actual Web cards/render/dispatch and user-initiated MARK_COMPLETE persistence only after explicit Owner completion semantics. Do not rerun XC01 33/33. Full K4a/K4b/K4c/K5 remain not qualified.",
   "native_execution": {
@@ -322,5 +322,20 @@
     "source_and_test_blobs_unchanged": true,
     "scope": "DOCS_ONLY_QUALIFICATION_RECEIPT_SYNC"
   },
-  "next": "XC05 native & independent proof pending; XC03 actual Web action-card dispatcher, user-confirmed completion authority and Owner semantics are still missing; no SAP."
+  "next": "XC05 native & independent proof pending; XC03 actual Web action-card dispatcher, user-confirmed completion authority and Owner semantics are still missing; no SAP.",
+  "native_reconciliation_r8": {
+    "output_label": "DIE_DKE14_R8_SOURCE_NATIVE_RECEIPT_SYNC",
+    "tested_exact_head": "a76ede419ad3de5b2365fa552b725146223498d1",
+    "source_receipt": "https://github.com/kaicreator-mm/xcrossify/issues/2#issuecomment-6805670890",
+    "technical_native_scope": "XC05 First72 API task-composition 26/26 + typecheck EXIT0, XC01 earlier 33/33; real XC03 UI->API->persisted DONE NOT_DONE",
+    "execution_status": "SCOPED_NATIVE_PASS_LIMITED",
+    "qualification_impact": "K4B_SCOPED_TECHNICAL_EVIDENCE_ONLY",
+    "independent_k4a": "NOT_GRANTED_BY_THIS_SYNC",
+    "owner_k4c": "NOT_GRANTED",
+    "formal_cq_semantic_oracle": "NOT_GRANTED",
+    "g5": "NOT_GRANTED",
+    "k5_sap": "NOT_QUALIFIED",
+    "closure": "NOT_QUALIFIED",
+    "note": "No native execution this GitHub metadata sync; receipt is previously executed at pinned code/source; immutable tested-head remains distinct from new docs-only head."
+  }
 }
