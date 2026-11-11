@@ -417,6 +417,35 @@ describe('P3-01 MONEY 主张约束（支付凭据与支付执行拒绝）', () =
     expect(report.failingClaimIds).toEqual([]);
   });
 
+  it('DKE XC01: 缺汇率仅使其主张失败，其他独立主张仍各自通过', () => {
+    // PAYMENT evidence stays fresh; optional or missing RATE must not make
+    // unrelated payment-readiness / credential-safety claims fail.
+    const report = evaluateFirst72Claims(
+      FIRST72_MONEY_CLAIMS,
+      {
+        facts: cleanFacts,
+        evidence: [
+          evidenceRef({
+            kind: 'PAYMENT',
+            evidenceId: 'ev-pay-only',
+            sourceRef: 'https://pay.example.com/mm',
+            observedAt: at(1),
+          }),
+        ],
+      },
+      NOW,
+    );
+    expect(report.ok).toBe(false);
+    expect(report.failingClaimIds).toEqual(['first72.money.rate-current']);
+    expect(report.claims.map((claim) => claim.claimId)).toEqual(FIRST72_MONEY_CLAIMS.map((claim) => claim.id));
+    const failed = report.claims.find((claim) => claim.claimId === 'first72.money.rate-current');
+    expect(failed?.failures.some((failure) => failure.code === 'EVIDENCE_MISSING')).toBe(true);
+    for (const claim of report.claims.filter((claim) => claim.claimId !== 'first72.money.rate-current')) {
+      expect(claim.ok, claim.claimId).toBe(true);
+      expect(claim.failures, claim.claimId).toEqual([]);
+    }
+  });
+
   it('凭据类字段与支付执行请求逐表拒绝（不短路，一次列全）', () => {
     const cases: ReadonlyArray<readonly [string, First72MoneyFacts, string]> = [
       ['卡号字段', { ...cleanFacts, submitted: { cardNumber: '4111 1111 1111 1111' } }, 'first72.money.no-prohibited-fields'],
