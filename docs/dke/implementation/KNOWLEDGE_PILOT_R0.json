@@ -301,7 +301,7 @@
     "native_scope": "XC01_33_NATIVE_PLUS_XC05_26_NATIVE_SCOPED",
     "native_unrun_scope": "XC03_REAL_WEB_ACTION_DISPATCH_PERSISTED_DONE_AND_OWNER_POLICY"
   },
-  "next_action": "Run pnpm test apps/api/tests/task-composition.test.ts + pnpm typecheck at exact new PR head; review server-projected presentableAsCurrent from original Domain code, then implement P4-05 actual Web cards/render/dispatch and user-initiated MARK_COMPLETE persistence only after explicit Owner completion semantics. Do not rerun XC01 33/33. Full K4a/K4b/K4c/K5 remain not qualified.",
+  "next_action": "XC01 33/33 and XC05 26/26 API Native/TypeScript already PASS at tested old source HEAD; no repeat for docs-only source. XC03 ActionCard Web dispatch→authenticated API mutation→persisted DONE/readback is NOT_IMPLEMENTED, Owner must define actual user-confirmed completion vs external effect. Current placeholder/rate evidence remains fail-closed. Independent K4a, Owner, real end-to-end function before K5/SAP.",
   "native_execution": {
     "state": "PARTIAL_NATIVE_PASS",
     "tested_exact_head": "de54aebc2bdbb6f14c19daa733750c3ee22525a3",
@@ -336,6 +336,7 @@
     "g5": "NOT_GRANTED",
     "k5_sap": "NOT_QUALIFIED",
     "closure": "NOT_QUALIFIED",
-    "note": "No native execution this GitHub metadata sync; receipt is previously executed at pinned code/source; immutable tested-head remains distinct from new docs-only head."
+    "note": "No native execution this GitHub metadata sync; receipt is previously executed at pinned code/source; immutable tested-head remains distinct from new docs-only head.",
+    "product_aligned_followup": "Tested scoped native receipt != Product release nor SAP; see next_action for current unresolved constraints."
   }
 }
