@@ -68,6 +68,41 @@
       "native": "NOT_RUN",
       "independent_review": "NOT_RUN",
       "owner_decision": "NOT_RUN"
+    },
+    "xc03_actual_consumer_trace": {
+      "finding_id": "XC03_ACTION_CARD_CONSUMER_AND_COMPLETION_PERSISTENCE_GAP",
+      "ui": {
+        "path": "apps/web/app/task/home-view.tsx",
+        "blob": "98f4bcca930c0b8fc79d9693da4e50a392b8c1bf",
+        "finding": "Home view renders task progress and destination entries only; StepAssembleDto.assembly is narrowed by readDestinationAssembly to resolution+entries; action cards/claims are ignored."
+      },
+      "api": {
+        "path": "apps/api/src/index.ts",
+        "blob": "056dd64cf83693a14fe14b0e184dd165bc73c8d1",
+        "finding": "POST /api/task/packs/:userId/steps/:stepId/assemble returns task projection; separate generic transition endpoint accepts target state and calls TaskRepository.transitionTaskStep."
+      },
+      "state": {
+        "path": "packages/life-task/src/task/state.ts",
+        "blob": "cf530ab8a75c734c8bb46b7529c5fca793e29760",
+        "finding": "State machine only permits TODO->IN_PROGRESS/BLOCKED and IN_PROGRESS->DONE/BLOCKED; no automatic OPEN_URL->DONE transition exists."
+      },
+      "actionCards": {
+        "path": "packages/life-task/src/first-72-hours/action-cards.ts",
+        "blob": "af05df115f4fed35d56294bf65352bf5f492fb50",
+        "finding": "Each step has explicit MARK_COMPLETE template card; OPEN_URL is a handoff action and card is data only."
+      },
+      "actionCardContract": {
+        "path": "packages/life-task/src/action-card/schema.ts",
+        "blob": "f3a551ffd7f079a15e85c3486ddfcd22d32bdff4",
+        "finding": "Action payload defines OPEN_URL and MARK_COMPLETE; platform does not execute external actions."
+      },
+      "taskApiTests": {
+        "path": "apps/api/tests/task-api.test.ts",
+        "blob": "5240702742f9e62231f75271c5a39d5b647dada6",
+        "finding": "Tests cover explicit generic IN_PROGRESS->DONE transition but do not bind it to action-card click, user confirmation event or external outcome receipt."
+      },
+      "decision": "No source evidence that opening URL automatically marks DONE. Conversely no UI action-card renderer/dispatcher or persisted MARK_COMPLETE click flow is present in the inspected Web consumer. Generic transition can mark DONE after IN_PROGRESS, but it is not tied to external action/effect.",
+      "owner_needed": "Decide whether explicit user confirmation alone is sufficient for First72 step completion, or whether selected steps require action-specific evidence/receipt; then define the P4-05 workspace consumer."
     }
   },
   "knowledge_scope": {
@@ -109,8 +144,8 @@
     {
       "id": "XC03",
       "kind": "PROJECT_POLICY_WITH_UNVERIFIED_IMPLEMENTATION_SEAM",
-      "status": "DOC_CODE_TEST_GAP_OPEN",
-      "scoped_statement": "Product intends user-controlled completion. createFirst72TaskPack starts all five steps TODO; derived context readiness and OPEN_URL do not themselves set DONE. A MARK_COMPLETE card is a separate explicit action template, but this does not yet prove user confirmation/effective external service completion at the runtime integration boundary.",
+      "status": "SOURCE_TRACE_CONFIRMS_NO_WEB_ACTION_CARD_CONSUMER_OR_MARK_COMPLETE_DISPATCHER",
+      "scoped_statement": "The library/API define OPEN_URL handoff and a separate MARK_COMPLETE card; source trace confirms no Web action-card renderer/dispatcher or persisted MARK_COMPLETE click flow. Opening a URL does not auto-mark DONE; a generic state transition endpoint can mark DONE after IN_PROGRESS but is not bound to a card or external effect receipt.",
       "source_paths": [
         "docs/v0.2.0/PRD.md",
         "packages/life-task/src/first-72-hours/pack.ts",
@@ -120,9 +155,9 @@
       ],
       "counterexample": "OPEN_URL is fired and application marks DONE without a user confirmation event; generic state transition tests do not establish event origin",
       "needs": [
-        "Review actual UI/action dispatcher and completion persistence implementation",
-        "Run opened-url-without-confirmation negative",
-        "Owner decide confirmation/effect interpretation and external handoff scope"
+        "Product Owner decides whether explicit user confirmation suffices or action-specific evidence/receipt is required",
+        "Implement/verify P4-05 workspace consumer rendering ActionCards, OPEN_URL handoff and explicit MARK_COMPLETE persistence",
+        "Only then run OPEN_URL-without-confirmation negative through real UI/action path"
       ]
     }
   ],
@@ -197,8 +232,15 @@
       "id": "CQ3",
       "owner_candidate": "CompletionConfirmation",
       "positive": "explicit user confirmation after external handoff is linked to correct step/effect boundary",
-      "negative": "OPEN_URL/LOCATION handoff alone must not transition from TODO or IN_PROGRESS to DONE",
-      "status": "NOT_EXECUTED"
+      "negative": "OPEN_URL alone must not auto-transition to DONE; generic transition endpoint is not proof of an action-card click or external effect receipt",
+      "status": "SOURCE_TRACE_CONFIRMS_NO_ACTION_DISPATCHER; OWNER_SEMANTICS_AND_P4_05_CONSUMER_PENDING"
+    },
+    {
+      "id": "CQ4",
+      "owner_candidate": "ActionCardWebConsumer",
+      "positive": "Web renders assembled action cards; OPEN_URL opens only the declared URL; MARK_COMPLETE is a separate explicit user action persisted against the correct task step",
+      "negative": "Action cards in API assembly are ignored by current home-view; no action dispatcher or persisted MARK_COMPLETE click flow exists; opening URL alone must not mark DONE",
+      "status": "SOURCE_TRACE_CONFIRMS_WEB_CONSUMER_ABSENT_OWNER_SCOPE_DECISION_REQUIRED"
     }
   ],
   "incremental_invalidation_proposal": {
@@ -247,5 +289,6 @@
     "tested_exact_head": "de54aebc2bdbb6f14c19daa733750c3ee22525a3",
     "source_and_test_blobs_unchanged": true,
     "scope": "DOCS_ONLY_QUALIFICATION_RECEIPT_SYNC"
-  }
+  },
+  "next": "XC01 native is already 33/33 PASS; do not repeat. XC03 is now source-traced: no Web action-card consumer/dispatcher or MARK_COMPLETE click persistence exists; OPEN_URL does not auto-DONE, generic transition is not tied to action events. Owner must decide completion semantics and P4-05 workspace scope; only then implement/validate consumer. K4b remains partial; no K4/K5 promotion."
 }
