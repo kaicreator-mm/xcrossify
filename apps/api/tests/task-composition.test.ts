@@ -647,7 +647,7 @@ describe('P4-02 assemble 主路径：GET_CONNECTED 与 MONEY（无 provider，�
         routing: string;
         guide: { state: string; messageKey: string; entries: unknown[] };
         completion: { simState: string; readyToComplete: boolean; blockCode: string | null };
-        cards: Array<{ status: string; unfilledSlots: string[]; card: { action: { kind: string } } }>;
+        cards: Array<{ status: string; presentableAsCurrent: boolean; unfilledSlots: string[]; card: { action: { kind: string } } }>;
       };
     };
     expect(body.assembly.routing).toBe('CHECK_MOBILE_DATA');
@@ -657,7 +657,15 @@ describe('P4-02 assemble 主路径：GET_CONNECTED 与 MONEY（无 provider，�
 
     const statuses = body.assembly.cards.map((card) => card.status);
     expect(statuses).toEqual(['PLACEHOLDER', 'PLACEHOLDER', 'PLACEHOLDER', 'BOUND']);
+    // The domain owns presentation freshness: placeholders are never current,
+    // even if the step-level guide itself has a valid evidence reference.
+    expect(body.assembly.cards.slice(0, 3).every((card) => card.presentableAsCurrent === false)).toBe(true);
     expect(body.assembly.cards[3]?.card.action.kind).toBe('MARK_COMPLETE');
+    expect(body.assembly.cards[3]?.presentableAsCurrent).toBe(true);
+    // A visible MARK_COMPLETE action is not proof that it was clicked or persisted.
+    const packView = await get(app, `/api/task/packs/${USER_ZH}`);
+    const packSummary = (await packView.json()) as { pack: { steps: Array<{ id: string; state: string }> } };
+    expect(packSummary.pack.steps.find((step) => step.id === 'GET_CONNECTED')?.state).toBe('TODO');
     assertNoProviderLeak(body);
   });
 
@@ -674,7 +682,7 @@ describe('P4-02 assemble 主路径：GET_CONNECTED 与 MONEY（无 provider，�
         readiness: { state: string; canPay: boolean; blockCode: string | null };
         rate: { state: string; presentable: boolean; text: string | null };
         exchange: { locations: unknown[]; selected: unknown };
-        cards: Array<{ status: string; card: { action: { kind: string; text?: string } } }>;
+        cards: Array<{ status: string; presentableAsCurrent: boolean; card: { action: { kind: string; text?: string; labelKey: string } } }>;
       };
     };
     expect(body.assembly.readiness).toMatchObject({ state: 'READY', canPay: true, blockCode: null });
@@ -686,6 +694,7 @@ describe('P4-02 assemble 主路径：GET_CONNECTED 与 MONEY（无 provider，�
     // 汇率数值无来源时 COPY 卡必须保持占位，绝不编造可复制的数字。
     const rateCard = body.assembly.cards.find((card) => card.card.labelKey.endsWith('show_current_rate'));
     expect(rateCard?.status).toBe('PLACEHOLDER');
+    expect(rateCard?.presentableAsCurrent).toBe(false);
     assertNoProviderLeak(body);
   });
 });
