@@ -5,7 +5,7 @@
   "authority_issue": "https://github.com/kaicreator-mm/devkit/issues/7",
   "preparation_issue": "https://github.com/kaicreator-mm/devkit/issues/5",
   "method_issue": "https://github.com/kaicreator-mm/domain-forge/issues/209",
-  "classification": "BOUNDED_FIRST72_XC01_NATIVE_33_OF_33_PASS_XC03_RUNTIME_SEAM_PENDING",
+  "classification": "BOUNDED_FIRST72_XC01_NATIVE_33_PASS_XC05_CARD_PRESENTATION_ELIGIBILITY_PROJECTION_DEFINED_NOT_RUN",
   "source_provenance": {
     "source_revision": "90823b87c6c2197306d97cbe900bf5e32c3051cd",
     "preparation_pr_head": "aa1addebecfbf46779758fd35f4940235de2af1e",
@@ -103,6 +103,25 @@
       },
       "decision": "No source evidence that opening URL automatically marks DONE. Conversely no UI action-card renderer/dispatcher or persisted MARK_COMPLETE click flow is present in the inspected Web consumer. Generic transition can mark DONE after IN_PROGRESS, but it is not tied to external action/effect.",
       "owner_needed": "Decide whether explicit user confirmation alone is sufficient for First72 step completion, or whether selected steps require action-specific evidence/receipt; then define the P4-05 workspace consumer."
+    },
+    "xc05_domain_currentness_projection": {
+      "head_before": "41c16ea75045137bc5e91e99095345d6b4a414d1",
+      "api": "apps/api/src/task-assemble.ts",
+      "api_blob": "7225e9ab536484b9d2697d762ae3d3934034a7e9",
+      "test": "apps/api/tests/task-composition.test.ts",
+      "test_blob": "7f4f849afacdb5b38ac4be73a735337805bdea1f",
+      "domain_owner": "first72CardIsPresentableAsCurrent() from @xcrossify/life-task",
+      "semantics": "API serializes status plus domain-owned presentableAsCurrent computed at request now for all five First72 step assemblies; BOUND alone is not currentness; a true presentation value is not permission to complete or proof of external execution",
+      "negative_definitions": [
+        "GET_CONNECTED three PLACEHOLDER cards cannot present as current while bounded MARK_COMPLETE is renderable",
+        "MONEY RATE card with absent numeric source remains PLACEHOLDER and presentableAsCurrent=false",
+        "assemble alone leaves GET_CONNECTED TODO; it is not MARK_COMPLETE persistence"
+      ],
+      "native": "NOT_RUN",
+      "independent": "NOT_RUN",
+      "owner": "PENDING",
+      "runtime_code_changed": true,
+      "external_effect_changed": false
     }
   },
   "knowledge_scope": {
@@ -241,6 +260,18 @@
       "positive": "Web renders assembled action cards; OPEN_URL opens only the declared URL; MARK_COMPLETE is a separate explicit user action persisted against the correct task step",
       "negative": "Action cards in API assembly are ignored by current home-view; no action dispatcher or persisted MARK_COMPLETE click flow exists; opening URL alone must not mark DONE",
       "status": "SOURCE_TRACE_CONFIRMS_WEB_CONSUMER_ABSENT_OWNER_SCOPE_DECISION_REQUIRED"
+    },
+    {
+      "id": "CQ5",
+      "owner_candidate": "ActionCardCurrentnessProjection",
+      "positive": "API assembly presents only Domain-evaluated currentness as a boolean; BOUND MARK_COMPLETE may be displayed but never automatically mutates a task state; valid domain evidence can be re-evaluated against request-time now",
+      "negative": "PLACEHOLDER (including no external RATE number) falsely appears presentable just because an action kind is syntactically valid; a visible OPEN_URL or MARK_COMPLETE card is treated as a persisted user click or completion permission",
+      "status": "API_PROJECTION_AND_TWO_SOURCE_TEST_ASSERTIONS_COMMITTED_NATIVE_NOT_RUN",
+      "source": "apps/api/src/task-assemble.ts",
+      "source_blob": "7225e9ab536484b9d2697d762ae3d3934034a7e9",
+      "test": "apps/api/tests/task-composition.test.ts",
+      "test_blob": "7f4f849afacdb5b38ac4be73a735337805bdea1f",
+      "owner_boundary": "PRESENTABLE_AS_CURRENT_NOT_COMPLETE_AUTHORITY"
     }
   ],
   "incremental_invalidation_proposal": {
@@ -267,9 +298,10 @@
     "sap_qualified": false,
     "dis_handoff": "NOT_ALLOWED",
     "native_tests_executed": true,
-    "native_scope": "XC01_REQUIRED_CLAIM_ISOLATION_AND_OPTIONAL_EVIDENCE_NONBLOCKING_ONLY"
+    "native_scope": "XC01_REQUIRED_CLAIM_ISOLATION_AND_OPTIONAL_EVIDENCE_NONBLOCKING_ONLY",
+    "native_unrun_scope": "XC05_API_ASSEMBLY_CURRENTNESS_PROJECTION_AND_API_INTEGRATION_NEGATIVES"
   },
-  "next_action": "Do not rerun XC01 native. Complete XC03 by source-first tracing actual UI/action dispatcher and persistence for OPEN_URL vs explicit MARK_COMPLETE; add/run only focused negative if required. Owner external outcome semantics and source rights remain UNKNOWN.",
+  "next_action": "Run pnpm test apps/api/tests/task-composition.test.ts + pnpm typecheck at exact new PR head; review server-projected presentableAsCurrent from original Domain code, then implement P4-05 actual Web cards/render/dispatch and user-initiated MARK_COMPLETE persistence only after explicit Owner completion semantics. Do not rerun XC01 33/33. Full K4a/K4b/K4c/K5 remain not qualified.",
   "native_execution": {
     "state": "PARTIAL_NATIVE_PASS",
     "tested_exact_head": "de54aebc2bdbb6f14c19daa733750c3ee22525a3",
@@ -290,5 +322,5 @@
     "source_and_test_blobs_unchanged": true,
     "scope": "DOCS_ONLY_QUALIFICATION_RECEIPT_SYNC"
   },
-  "next": "XC01 native is already 33/33 PASS; do not repeat. XC03 is now source-traced: no Web action-card consumer/dispatcher or MARK_COMPLETE click persistence exists; OPEN_URL does not auto-DONE, generic transition is not tied to action events. Owner must decide completion semantics and P4-05 workspace scope; only then implement/validate consumer. K4b remains partial; no K4/K5 promotion."
+  "next": "XC05 native & independent proof pending; XC03 actual Web action-card dispatcher, user-confirmed completion authority and Owner semantics are still missing; no SAP."
 }
