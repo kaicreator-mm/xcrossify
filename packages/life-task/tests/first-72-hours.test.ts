@@ -23,6 +23,7 @@ import {
   FIRST72_DESTINATION_PLACE_REQUIREMENT,
   FIRST72_DESTINATION_ROUTING_TABLE,
   FIRST72_MONEY_CLAIMS,
+  FIRST72_MONEY_EXCHANGE_LOCATION_REQUIREMENT,
   FIRST72_MONEY_RATE_REQUIREMENT,
   FIRST72_MONEY_ROUTING_TABLE,
   FIRST72_PACK_ID,
@@ -415,6 +416,14 @@ describe('P3-01 MONEY 主张约束（支付凭据与支付执行拒绝）', () =
     const report = evaluateFirst72Claims(FIRST72_MONEY_CLAIMS, { facts: cleanFacts, evidence: freshEvidence }, NOW);
     expect(report.ok).toBe(true);
     expect(report.failingClaimIds).toEqual([]);
+  });
+
+  it('DKE XC01: 可选换汇地点证据缺失只报告不阻断无关主张', () => {
+    const report = checkEvidenceRequirements([FIRST72_MONEY_EXCHANGE_LOCATION_REQUIREMENT], [], NOW);
+    expect(report.ok).toBe(true);
+    expect(report.blockingRequirementIds).toEqual([]);
+    expect(report.unsatisfiedRequirementIds).toEqual([FIRST72_MONEY_EXCHANGE_LOCATION_REQUIREMENT.id]);
+    expect(report.items[0]).toMatchObject({ required: false, code: 'MISSING' });
   });
 
   it('DKE XC01: 缺汇率仅使其主张失败，其他独立主张仍各自通过', () => {
