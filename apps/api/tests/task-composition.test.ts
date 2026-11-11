@@ -682,7 +682,7 @@ describe('P4-02 assemble 主路径：GET_CONNECTED 与 MONEY（无 provider，�
         readiness: { state: string; canPay: boolean; blockCode: string | null };
         rate: { state: string; presentable: boolean; text: string | null };
         exchange: { locations: unknown[]; selected: unknown };
-        cards: Array<{ status: string; presentableAsCurrent: boolean; card: { action: { kind: string; text?: string; labelKey: string } } }>;
+        cards: Array<{ status: string; presentableAsCurrent: boolean; card: { labelKey: string; action: { kind: string; text?: string } } }>;
       };
     };
     expect(body.assembly.readiness).toMatchObject({ state: 'READY', canPay: true, blockCode: null });
