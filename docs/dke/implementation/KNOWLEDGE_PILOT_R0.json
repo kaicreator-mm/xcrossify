@@ -5,7 +5,7 @@
   "authority_issue": "https://github.com/kaicreator-mm/devkit/issues/7",
   "preparation_issue": "https://github.com/kaicreator-mm/devkit/issues/5",
   "method_issue": "https://github.com/kaicreator-mm/domain-forge/issues/209",
-  "classification": "BOUNDED_SOURCE_FIRST_AUTHOR_CANDIDATE_NOT_INDEPENDENTLY_QUALIFIED",
+  "classification": "BOUNDED_FIRST72_XC01_CQ_NEGATIVE_TEST_DEFINITIONS_NATIVE_NOT_RUN",
   "source_provenance": {
     "source_revision": "90823b87c6c2197306d97cbe900bf5e32c3051cd",
     "preparation_pr_head": "aa1addebecfbf46779758fd35f4940235de2af1e",
@@ -52,7 +52,23 @@
         "blob": "04c765ec4e87aea54cca3a5f1591f6748882b29c",
         "kind": "TEST_DEFINITION_NOT_EXECUTION"
       }
-    ]
+    ],
+    "cq1_independence_fixtures": {
+      "id": "XC01_REQUIRED_VS_OPTIONAL_EVIDENCE_SCOPE_NEGATIVES",
+      "original_checks_blob": "df63d234d2175fd789a9afc79c88ea3c00d52de2",
+      "original_evidence_blob": "5d48f727194c65b84b1322a6f62c1bad024ed969",
+      "original_requirement_blob": "../../evidence/requirement.ts",
+      "test_path": "packages/life-task/tests/first-72-hours.test.ts",
+      "test_commit": "5ce247194ba034aa4e6a50ba8326702fe81d0bc7",
+      "test_blob": "54047f81b7d104a5f5e61331934a7f68b4a51d79",
+      "tests_defined": 2,
+      "required_rate_negative": "With PAY evidence fresh and RATE missing, only first72.money.rate-current fails, all other distinct money claims pass, overall report.ok=false.",
+      "optional_exchange_location_negative": "Missing optional LOCATION evidence reports MISSING/unsatisfiedRequirementIds but ok=true and blockingRequirementIds=[]",
+      "external_outcome_scope": "Neither test confirms live Myanmar exchange rates, actual payment availability, UI display behavior, provider rights or user-confirmed external completion.",
+      "native": "NOT_RUN",
+      "independent_review": "NOT_RUN",
+      "owner_decision": "NOT_RUN"
+    }
   },
   "knowledge_scope": {
     "included": "First72 foreign arrival tasks, per-claim evidence/freshness, readiness, handoff versus user-verified completion",
@@ -62,7 +78,7 @@
     {
       "id": "XC01",
       "kind": "IMPLEMENTATION_BEHAVIOR",
-      "status": "BOUNDED_TEXT_CORROBORATION_ONLY",
+      "status": "BOUNDED_SOURCE_WITH_TWO_INDEPENDENCE_TEST_DEFINITIONS_NATIVE_NOT_RUN",
       "scoped_statement": "evaluateFirst72Claims returns individual per-claim failures and failingClaimIds without short-circuiting; a failed optional-evidence claim must not imply unrelated claims individually failed.",
       "source_paths": [
         "packages/life-task/src/first-72-hours/checks.ts",
@@ -70,8 +86,8 @@
       ],
       "counterexample": "aggregate report.ok=false cannot be used as all-claim rejection when only one unrelated optional claim failed",
       "needs": [
-        "Run controlled two-claim mixed success/failure fixture",
-        "Check UI consumer filters by claims/failingClaimIds rather than only aggregate ok"
+        "Run actual targeted First72 tests at latest exact SHA",
+        "Check any consumer maps aggregate report.ok to suppress independently passing claim reports; do not claim UI parity from library-only tests"
       ]
     },
     {
@@ -167,7 +183,8 @@
       "owner_candidate": "EvidenceScopedClaim",
       "positive": "one optional missing evidence causes only affected claim to fail, unaffected claim remains eligible",
       "negative": "aggregate report false causes all independently passing claims to be suppressed",
-      "status": "NOT_EXECUTED"
+      "status": "TWO_SCOPED_NEGATIVE_DEFINITIONS_COMMITTED_NATIVE_NOT_RUN",
+      "evidence_test_blob": "54047f81b7d104a5f5e61331934a7f68b4a51d79"
     },
     {
       "id": "CQ2",
@@ -208,5 +225,5 @@
     "sap_qualified": false,
     "dis_handoff": "NOT_ALLOWED"
   },
-  "next_action": "Independent source-first Critic must read actual user action dispatcher and differentiate MARK_COMPLETE intent from confirmed service completion; run CQ3 negative. Also run focused per-claim optional-evidence and stale-policy fixtures. Repair same PR and record exact-SHA receipts; do not promote to SAP."
+  "next_action": "Execute focused native pnpm/vitest for packages/life-task/tests/first-72-hours.test.ts at final exact SHA and source-first independent K4 review; inspect actual UI/action dispatcher, not only library reports, for claim suppression and OPEN_URL ≠ DONE. Repair confirmed defect in same PR. Owner external outcome semantics and upstream #5 G5 remain pending; K5 not qualified."
 }
