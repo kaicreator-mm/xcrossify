@@ -1,0 +1,99 @@
+{
+  "schema": "devkit/dke-business-evidence-matrix-r4",
+  "as_of": "2026-11-11",
+  "project": "xcrossify",
+  "source_pinned": "90823b87c6c2197306d97cbe900bf5e32c3051cd",
+  "semantic_source_active": "90823b87c6c2197306d97cbe900bf5e32c3051cd",
+  "business_scope": "SOURCE_VERSION_SCOPE_ONLY",
+  "source_witness": {
+    "product": {
+      "path": "docs/v0.2.0/PRD.md",
+      "blob": "6e255d8bf434723fd639a416f15ef7a811c2f35d"
+    },
+    "implementation": {
+      "path": "packages/life-task/src/first-72-hours/checks.ts",
+      "blob": "df63d234d2175fd789a9afc79c88ea3c00d52de2"
+    },
+    "test_definition": {
+      "path": "packages/life-task/tests/first-72-hours.test.ts",
+      "blob": "e50542be4180c352dd570bb4cbec44bf0824766f"
+    }
+  },
+  "source_method": "Actually read representative Product + business source + test fixture through GitHub at pinned revision (Shun active draft separately), then anchored files to exact Blob",
+  "full_suite_executed": false,
+  "independent_reviewer": "NOT_RUN",
+  "rows": [
+    {
+      "id": "XC01",
+      "obligation": "First72 claim granularity prevents optional missing evidence blocking unrelated claims",
+      "bounded_context": "PER_CLAIM_VALIDATION",
+      "doc": {
+        "path": "docs/v0.2.0/PRD.md",
+        "blob": "6e255d8bf434723fd639a416f15ef7a811c2f35d"
+      },
+      "code": {
+        "path": "packages/life-task/src/first-72-hours/checks.ts",
+        "blob": "df63d234d2175fd789a9afc79c88ea3c00d52de2"
+      },
+      "test": {
+        "path": "packages/life-task/tests/first-72-hours.test.ts",
+        "blob": "e50542be4180c352dd570bb4cbec44bf0824766f"
+      },
+      "positive_witness": "SOURCE_PATH_AND_TEST_DEFINITION_PRESENT_NOT_EXECUTED",
+      "negative_proposal": "Optional evidence missing cannot reject entire pack",
+      "review_state": "BOUNDED_SOURCE_OBSERVATION",
+      "professional_domain_fact": "NOT_ASSERTED"
+    },
+    {
+      "id": "XC02",
+      "obligation": "Real-time freshness/observedAt and scope match govern ActionCard grounding",
+      "bounded_context": "TEMPORAL_APPLICABILITY",
+      "doc": {
+        "path": "docs/v0.2.0/PRD.md",
+        "blob": "6e255d8bf434723fd639a416f15ef7a811c2f35d"
+      },
+      "code": {
+        "path": "packages/life-task/src/first-72-hours/checks.ts",
+        "blob": "df63d234d2175fd789a9afc79c88ea3c00d52de2"
+      },
+      "test": {
+        "path": "packages/life-task/tests/first-72-hours.test.ts",
+        "blob": "e50542be4180c352dd570bb4cbec44bf0824766f"
+      },
+      "positive_witness": "SOURCE_PATH_AND_TEST_DEFINITION_PRESENT_NOT_EXECUTED",
+      "negative_proposal": "unknown observedAt and expired exchange rate not shown as current",
+      "review_state": "BOUNDED_SOURCE_OBSERVATION",
+      "professional_domain_fact": "NOT_ASSERTED"
+    },
+    {
+      "id": "XC03",
+      "obligation": "Task completion is explicit confirmation after handoff, not URL opening",
+      "bounded_context": "HANDOFF_NE_COMPLETION",
+      "doc": {
+        "path": "docs/v0.2.0/PRD.md",
+        "blob": "6e255d8bf434723fd639a416f15ef7a811c2f35d"
+      },
+      "code": null,
+      "test": null,
+      "positive_witness": "PRD_REQUIREMENT_ONLY_NOT_SOURCE_TEST_CORRELATED",
+      "negative_proposal": "External browser handoff is not service completed",
+      "review_state": "UNVERIFIED_EXTERNAL_HANDOFF_VS_EXPLICIT_COMPLETION_SEAM",
+      "professional_domain_fact": "NOT_ASSERTED",
+      "source_gap": "first-72-hours/checks.ts and its tests evaluate per-Claim evidence/freshness; they do not enforce the separate external handoff→user-confirmed completion lifecycle. task-state.test.ts covers legal TODO→IN_PROGRESS→DONE transitions, but not verified external service completion versus URL opening."
+    }
+  ],
+  "unreviewed": [
+    "Complete product implementation source inventory and all exception chains",
+    "External professional reference provenance, license and live facts",
+    "Independent source-first reviewer decision",
+    "Runtime/real device E2E not claimed"
+  ],
+  "qualified_gates": "PENDING_REVIEW",
+  "preparation_value": "SC03_BOUNDED_MATRIX_NOW_HAS_3_CONCRETE_ROWS",
+  "author_side_b4": {
+    "review_id": 5847342084,
+    "independent": false,
+    "repair_scope": "Align claim/test source bounds to source-first B4 author COMMENT review; no product runtime/source edits",
+    "result": "AUTHOR_DOC_CORRECTION_NEEDS_INDEPENDENT_REVIEW"
+  }
+}

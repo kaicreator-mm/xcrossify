@@ -1,0 +1,174 @@
+{
+  "schema": "devkit/dke-candidate-handoff-r4",
+  "project": "xcrossify",
+  "as_of": "2026-11-11",
+  "scope": "Source-bound preparation proposal only; not a proven domain graph",
+  "scope_owner": "XCrossify owns foreign task; CLP owns place facts",
+  "product_source": {
+    "path": "docs/v0.2.0/PRD.md",
+    "blob": "6e255d8bf434723fd639a416f15ef7a811c2f35d"
+  },
+  "implementation_source": {
+    "path": "packages/life-task/src/first-72-hours/checks.ts",
+    "blob": "df63d234d2175fd789a9afc79c88ea3c00d52de2"
+  },
+  "source_revision": "90823b87c6c2197306d97cbe900bf5e32c3051cd",
+  "source_kind": "PROJECT_POLICY_OR_IMPLEMENTATION_BEHAVIOR_AS_MARKED",
+  "knowledge_candidates": [
+    {
+      "id": "XC01",
+      "statement": "First72 claim granularity prevents optional missing evidence blocking unrelated claims",
+      "kind": "IMPLEMENTATION_OR_PROJECT_POLICY_CANDIDATE",
+      "sourceRefs": [
+        {
+          "path": "docs/v0.2.0/PRD.md",
+          "blob": "6e255d8bf434723fd639a416f15ef7a811c2f35d"
+        },
+        {
+          "path": "packages/life-task/src/first-72-hours/checks.ts",
+          "blob": "df63d234d2175fd789a9afc79c88ea3c00d52de2"
+        },
+        {
+          "path": "packages/life-task/tests/first-72-hours.test.ts",
+          "blob": "e50542be4180c352dd570bb4cbec44bf0824766f"
+        }
+      ],
+      "applicability": {
+        "sourceRevision": "90823b87c6c2197306d97cbe900bf5e32c3051cd",
+        "boundedContext": "PER_CLAIM_VALIDATION",
+        "externalFactClaim": false
+      },
+      "confidence": "SOURCE_WITNESS_ONLY_NOT_SEMANTICALLY_APPROVED",
+      "negativeFalsifier": "Optional evidence missing cannot reject entire pack",
+      "positiveEvidencePlan": "Inspect the existing test definition and if required run it against the exact source revision; preserve terminal outcome; do not claim existing test executed",
+      "negativeEvidencePlan": "Inject the named counterexample, retain observed tool output and independent reviewer verdict",
+      "whenSourceChanges": "Invalidate only consumer claims that cite the modified source Blob and matching context; keep history immutable"
+    },
+    {
+      "id": "XC02",
+      "statement": "Real-time freshness/observedAt and scope match govern ActionCard grounding",
+      "kind": "IMPLEMENTATION_OR_PROJECT_POLICY_CANDIDATE",
+      "sourceRefs": [
+        {
+          "path": "docs/v0.2.0/PRD.md",
+          "blob": "6e255d8bf434723fd639a416f15ef7a811c2f35d"
+        },
+        {
+          "path": "packages/life-task/src/first-72-hours/checks.ts",
+          "blob": "df63d234d2175fd789a9afc79c88ea3c00d52de2"
+        },
+        {
+          "path": "packages/life-task/tests/first-72-hours.test.ts",
+          "blob": "e50542be4180c352dd570bb4cbec44bf0824766f"
+        }
+      ],
+      "applicability": {
+        "sourceRevision": "90823b87c6c2197306d97cbe900bf5e32c3051cd",
+        "boundedContext": "TEMPORAL_APPLICABILITY",
+        "externalFactClaim": false
+      },
+      "confidence": "SOURCE_WITNESS_ONLY_NOT_SEMANTICALLY_APPROVED",
+      "negativeFalsifier": "unknown observedAt and expired exchange rate not shown as current",
+      "positiveEvidencePlan": "Inspect the existing test definition and if required run it against the exact source revision; preserve terminal outcome; do not claim existing test executed",
+      "negativeEvidencePlan": "Inject the named counterexample, retain observed tool output and independent reviewer verdict",
+      "whenSourceChanges": "Invalidate only consumer claims that cite the modified source Blob and matching context; keep history immutable"
+    },
+    {
+      "id": "XC03",
+      "statement": "Task completion is explicit confirmation after handoff, not URL opening",
+      "kind": "IMPLEMENTATION_OR_PROJECT_POLICY_CANDIDATE",
+      "sourceRefs": [
+        {
+          "path": "docs/v0.2.0/PRD.md",
+          "blob": "6e255d8bf434723fd639a416f15ef7a811c2f35d"
+        },
+        {
+          "path": "packages/life-task/src/first-72-hours/checks.ts",
+          "blob": "df63d234d2175fd789a9afc79c88ea3c00d52de2"
+        },
+        {
+          "path": "packages/life-task/tests/first-72-hours.test.ts",
+          "blob": "e50542be4180c352dd570bb4cbec44bf0824766f"
+        }
+      ],
+      "applicability": {
+        "sourceRevision": "90823b87c6c2197306d97cbe900bf5e32c3051cd",
+        "boundedContext": "HANDOFF_NE_COMPLETION",
+        "externalFactClaim": false
+      },
+      "confidence": "SOURCE_WITNESS_ONLY_NOT_SEMANTICALLY_APPROVED",
+      "negativeFalsifier": "External browser handoff is not service completed",
+      "positiveEvidencePlan": "Inspect the existing test definition and if required run it against the exact source revision; preserve terminal outcome; do not claim existing test executed",
+      "negativeEvidencePlan": "Inject the named counterexample, retain observed tool output and independent reviewer verdict",
+      "whenSourceChanges": "Invalidate only consumer claims that cite the modified source Blob and matching context; keep history immutable"
+    }
+  ],
+  "cross_context_relation": {
+    "subject": "ForeignTask.ActionCard",
+    "object": "LocationService.EvidenceRef",
+    "predicate": "requires_fresh_external_evidence",
+    "authority": "XCrossify owns foreign task; CLP owns place facts",
+    "sourceRef": {
+      "path": "packages/life-task/src/first-72-hours/checks.ts",
+      "blob": "df63d234d2175fd789a9afc79c88ea3c00d52de2"
+    },
+    "qualification": "REQUIRES_SEMANTIC_CRITIC"
+  },
+  "competency_questions": [
+    {
+      "id": "CQ1",
+      "question": "Within PER_CLAIM_VALIDATION, how does first72 claim granularity prevents optional missing evidence blocking unrelated claims hold, and what evidence blocks the counterexample?",
+      "answerSource": {
+        "path": "packages/life-task/src/first-72-hours/checks.ts",
+        "blob": "df63d234d2175fd789a9afc79c88ea3c00d52de2"
+      },
+      "counterexample": "Optional evidence missing cannot reject entire pack",
+      "missingSourceVerdict": "UNKNOWN",
+      "positiveFixture": "NOT_EXECUTED",
+      "negativeFixture": "NOT_EXECUTED",
+      "independentReviewer": "NOT_ASSIGNED"
+    },
+    {
+      "id": "CQ2",
+      "question": "Within TEMPORAL_APPLICABILITY, how does real-time freshness/observedat and scope match govern actioncard grounding hold, and what evidence blocks the counterexample?",
+      "answerSource": {
+        "path": "packages/life-task/src/first-72-hours/checks.ts",
+        "blob": "df63d234d2175fd789a9afc79c88ea3c00d52de2"
+      },
+      "counterexample": "unknown observedAt and expired exchange rate not shown as current",
+      "missingSourceVerdict": "UNKNOWN",
+      "positiveFixture": "NOT_EXECUTED",
+      "negativeFixture": "NOT_EXECUTED",
+      "independentReviewer": "NOT_ASSIGNED"
+    },
+    {
+      "id": "CQ3",
+      "question": "Within HANDOFF_NE_COMPLETION, how does task completion is explicit confirmation after handoff, not url opening hold, and what evidence blocks the counterexample?",
+      "answerSource": {
+        "path": "packages/life-task/src/first-72-hours/checks.ts",
+        "blob": "df63d234d2175fd789a9afc79c88ea3c00d52de2"
+      },
+      "counterexample": "External browser handoff is not service completed",
+      "missingSourceVerdict": "UNKNOWN",
+      "positiveFixture": "NOT_EXECUTED",
+      "negativeFixture": "NOT_EXECUTED",
+      "independentReviewer": "NOT_ASSIGNED"
+    }
+  ],
+  "external_domain_oracle": {
+    "requiredForPromotingExternalClaims": true,
+    "sourceType": "APPROVED_AUTHORITATIVE_EXTERNAL_OR_HUMAN_DOMAIN_EXPERT",
+    "status": "NOT_RUN",
+    "note": "Not a precondition for constructing this preparation pack, is a precondition before promoting external industry facts"
+  },
+  "source_license": {
+    "status": "NOT_ASSIGNED",
+    "note": "Project-source quote/metadata available internally; external corpus rights must be checked separately"
+  },
+  "downstream": {
+    "issue": "https://github.com/kaicreator-mm/domain-forge/issues/209",
+    "status": "CANDIDATE_HANDOFF_LINK_ONLY_NOT_CONSUMED",
+    "target": "DKE SOURCE-first semantic evaluation, Element/global/recursive split and incremental invalidation"
+  },
+  "preparation_status": "CANDIDATE_PACK_COMPLETE_SOURCE_VERIFIED_INDEPENDENT_GATE_OPEN"
+}
