@@ -1,6 +1,6 @@
 {
   "schema": "die/dke14/source-bounded-minimum-knowledge-candidate/1",
-  "output_label": "DIE_DKE14_R16_XCROSSIFY_ACTOR_BOUND_DONE_SOURCE_CLAIM_SINGLE_WRITER",
+  "output_label": "DIE_DKE14_R18_XCROSSIFY_P2_PRODUCT_DERIVED_ACTOR_SCOPE_REPAIR",
   "project": "kaicreator-mm/xcrossify",
   "management": "kaicreator-mm/domain-intelligence-engineering#8",
   "original_preparation_pr": "#1",
@@ -32,48 +32,63 @@
   },
   "claim": {
     "id": "XC-R16-ACTOR-CONFIRMED-DONE-PRODUCT-NEED",
-    "status": "PRODUCT_REQUIRED_SOURCE_PINNED_NOT_IMPLEMENTATION_PROVEN",
-    "assertion": "First72 Product requires explicit user action Mark Complete and persisted resume/readback; trusted Actor binding to the specific user's step transition is a separate mandatory identity requirement, not proven by First72 static Claim/ActionCard construction, route userId or external URL opening.",
-    "root_element_candidate": "First72ActorScopedTaskCompletion",
+    "status": "PRODUCT_COMPLETION_SOURCE_PINNED__ACTOR_AUTH_DERIVED_PENDING_OWNER__RUNTIME_NOT_PROVEN",
+    "assertion": "Frozen v0.2 Product directly requires explicit Mark Complete, per-step DONE and durable progress/resume; trusted principal binding for a user-specific route and persisted DONE is an additional derived security design constraint, NOT expressly specified by these original Product bytes, and requires attributable security/Source Owner approval before promotion.",
+    "root_element_candidate": "First72ConfirmedTaskCompletion",
     "supporting_element_candidates": [
-      "AuthenticatedPrincipal",
-      "OwnedFirst72TaskPack",
-      "AuthorizedStepTransition",
+      "TaskPackAndStepState",
       "ExplicitCompletionIntent",
-      "PersistedTaskStateReadback"
+      "DurableProgressReadback",
+      "ProposedAuthenticatedPrincipal",
+      "ProposedActorBoundTransition"
     ],
     "element_qualification": "CANDIDATE_NOT_SAP_NOT_ROOT_ORACLE",
     "owner_proposals": {
-      "principal": "Trusted authentication/session provider validates caller, independent of path userId",
+      "principal": "Unassigned security policy Owner; authenticate principal and compare route userId ONLY after normative policy/source approval (derived constraint, NOT source-certified frozen Product)",
       "task_pack": "First72 task state and per-user ownership policy",
       "state_transition": "Authorized lifecycle producer and persistence owner",
       "external_world": "External service provider or user's separate verified witness only for actual outside-world task truth"
     },
     "minimum_inputs": [
-      "Trusted principal context—not userId path alone",
-      "TaskPack owner and stepId",
-      "Explicit MarkComplete confirmation/event",
-      "Current persisted task state revision"
+      "TaskPack and stepId per original Product",
+      "Explicit MarkComplete intent",
+      "Durable task-state revision and readback for resume",
+      "OPTIONAL_FOR_PROPOSED_AUTH_POLICY_ONLY: validated principal and owner binding after formal policy approval"
     ],
     "typed_candidate_outcomes": [
-      "ACK_PERSISTED_DONE",
-      "DENIED_CROSS_USER",
+      "PRODUCT_SCOPED_CONFIRMED_DONE",
       "DENIED_NO_CONFIRMATION",
       "STALE_STATE",
-      "UNKNOWN_EXTERNAL_WORLD_RESULT"
+      "UNKNOWN_EXTERNAL_WORLD_RESULT",
+      "PROPOSED_DENIED_CROSS_USER_PENDING_AUTH_SOURCE"
     ],
-    "scope_limit": "Static Product completion/resume intent is source-pinned; actual principal verification, API permission and persisted DONE after reload remain unproven until correct implementation evidence."
+    "scope_limit": "Only user-facing MarkComplete, per-step DONE and durable resume semantics are directly Product-pinned. Actor/session/path userId authorization is a proposed requirement pending normative Owner authorization; API persistence and real-world third-party effect are not proven.",
+    "source_scope_classification": {
+      "explicitly_product_required": [
+        "MARK_COMPLETE user-facing action",
+        "TaskStep DONE and completedAt state",
+        "Resumable persisted task progress and durable write behavior"
+      ],
+      "derived_security_qualification_pending": [
+        "Trusted authenticated principal binding to route userId",
+        "Cross-user denied transition",
+        "Authorization and task ownership policy"
+      ],
+      "owner_approval": "PENDING_SOURCE_OWNER_NORMATIVE_AUTH_POLICY",
+      "route_credential_status": "NOT_SPECIFIED_BY_FROZEN_PRODUCT_SOURCE",
+      "evidence_category": "HYPOTHESIS_NOT_AFFIRMED_ORIGINAL_PRODUCT_FACT"
+    }
   },
   "competency_questions": [
     {
       "id": "CQ-XC-R16-POS",
-      "intent": "When a verified owner explicitly confirms a specific permitted step, does persisted DONE read back as that same authenticated user's progress after reload?",
+      "intent": "For the frozen Product's explicit Mark Complete with permitted task context, can a user's step state be durably marked DONE and resumed; any actor-authenticated owner binding is separately proposed pending Source Owner policy?",
       "evidence_status": "TEST_PLAN_ONLY_NOT_EXECUTED"
     },
     {
       "id": "CQ-XC-R16-NEG-ACTOR",
-      "intent": "If route /api/task/packs/:userId/steps/:stepId/transition names a different userId from trusted principal, does transition deny without writes?",
-      "evidence_status": "TEST_PLAN_ONLY_NOT_EXECUTED"
+      "intent": "PROPOSED_SECURITY_CQ_PENDING_OWNER: if a future approved security policy defines trusted principal vs route userId binding, must a cross-user mismatch deny with zero writes? Current frozen Product does not establish this exact route auth invariant.",
+      "evidence_status": "DERIVED_SECURITY_CQ_PENDING_NORMATIVE_OWNER_NOT_EXECUTED"
     },
     {
       "id": "CQ-XC-R16-NEG-HANDOFF",
@@ -88,16 +103,15 @@
   ],
   "invalidation": {
     "upstream": [
-      "Principal/session binding",
-      "TaskPack ownership",
-      "StepId",
-      "completion event",
-      "task state version"
+      "TaskPack/StepId",
+      "MarkComplete intent",
+      "persisted task state and version",
+      "PROPOSED_ONLY_AFTER_OWNER: authenticated principal/session binding"
     ],
     "affected": [
-      "AuthorizedStepTransition",
-      "PersistedTaskStateReadback",
-      "XC03 downstream outcome Claim"
+      "DurableTaskStepState",
+      "TaskResumeReadback",
+      "ProposedAuthorizedStepTransition only after normative owner approval"
     ],
     "preserve": [
       "Original XC01/02 and bounded XC03 static Claim observation",
@@ -108,16 +122,28 @@
   "gate_impact": {
     "G1": "Existing source Product intent remains valid",
     "G2": "User-completion behavior separate from presentation/handoff",
-    "G3": "Authenticate Actor vs task state owner and external task fact owner",
-    "G4": "Cross-user/forged path negative, explicit completion positive and external UNKNOWN",
-    "G5": "Bounded readiness without asserting actual API authorization or persisted readback"
+    "G3": "Separate Product-owned completion state/intent from proposed security identity policy. Owner and normative source for actor binding PENDING; cannot assert it is already Product-approved.",
+    "G4": "Positive Product completion/resume and handoff-only negatives remain source-grounded; cross-user route denial is a derived security CQ until normative owner ratifies.",
+    "G5": "Bounded source-only completion knowledge, explicitly excluding unapproved route-auth details, real authenticated API/readback and third-party world facts."
   },
   "validation_receipt": {
     "source_blobs_read": "PREVIOUSLY_VERIFIED_ORIGINAL_R15",
     "native_test": "NOT_RUN_NO_SOURCE_CODE_CHANGED",
     "real_actor_authorization": "NOT_ATTESTED",
-    "semantic_independent_review": "PENDING_NEW_EXACT_SHA",
+    "semantic_independent_review": "R17_TECHNICAL_P2_SCOPE_FOUND_R18_DOCS_REPAIRED_FORMAL_FRESH_REVIEW_PENDING",
     "formal_B5": "NOT_SIGNED",
     "formal_SAP_K5": "NOT_GRANTED"
+  },
+  "source_semantic_repair_r18": {
+    "finding": "P2: original frozen Product provides MARK_COMPLETE, step DONE, resume and durable write semantics but does not explicitly prescribe trusted session-to-route userId binding.",
+    "review_evidence": "https://github.com/kaicreator-mm/domain-intelligence-engineering/issues/8#issuecomment-6833146483",
+    "role": "ORIGINAL_PREPARATION_DOCS_SINGLE_WRITER",
+    "product_source_blob": "6e255d8bf434723fd639a416f15ef7a811c2f35d",
+    "code_test_source_blob_unchanged": true,
+    "accepted_product_fact": "Explicit user-action completion and persisted step progress/resume are source-pinned.",
+    "derived_requirement": "Cross-user authorization and trusted principal-to-task-pack binding are a proposed security constraint requiring an attributable security policy Owner/Source; not an approved literal frozen Product requirement.",
+    "status": "SOURCE_SCOPE_REPAIRED_TECHNICAL_REVIEW_PENDING_FORMAL_INDEPENDENCE",
+    "no_code_or_native_claim": "No evidence that authenticated route is implemented, no real Host/API authorization test and no professional Oracle.",
+    "prior_review_and_external_facts": "Maintain old R5 XC01/XC02/XC03 source bounded observations; no external service completion truth promotion."
   }
 }
