@@ -1,0 +1,123 @@
+{
+  "schema": "die/dke14/source-bounded-minimum-knowledge-candidate/1",
+  "output_label": "DIE_DKE14_R16_XCROSSIFY_ACTOR_BOUND_DONE_SOURCE_CLAIM_SINGLE_WRITER",
+  "project": "kaicreator-mm/xcrossify",
+  "management": "kaicreator-mm/domain-intelligence-engineering#8",
+  "original_preparation_pr": "#1",
+  "base_exact_head": "09950330964df93fa2868a0dbcfa148c83a38aed",
+  "original_source_revision": "90823b87c6c2197306d97cbe900bf5e32c3051cd",
+  "source_pins": {
+    "product": {
+      "path": "docs/v0.2.0/PRD.md",
+      "git_blob": "6e255d8bf434723fd639a416f15ef7a811c2f35d"
+    },
+    "implementation": {
+      "path": "packages/life-task/src/first-72-hours/checks.ts",
+      "git_blob": "df63d234d2175fd789a9afc79c88ea3c00d52de2"
+    },
+    "test_definition": {
+      "path": "packages/life-task/tests/first-72-hours.test.ts",
+      "git_blob": "e50542be4180c352dd570bb4cbec44bf0824766f"
+    }
+  },
+  "prior_evidence": {
+    "existing_source_repair": "docs/dke/DKE_HANDOFF_SOURCE_REPAIR_R5.json",
+    "git_blob": "138470159520ab4bed72156b70cc3f794a059bc4",
+    "already_supported": [
+      "XC01 optional missing evidence must not reject unrelated claim",
+      "XC02 Claim freshness/observedAt applicability",
+      "XC03 external URL handoff does not constitute user-confirmed completion"
+    ],
+    "not_repeated": true
+  },
+  "claim": {
+    "id": "XC-R16-ACTOR-CONFIRMED-DONE-PRODUCT-NEED",
+    "status": "PRODUCT_REQUIRED_SOURCE_PINNED_NOT_IMPLEMENTATION_PROVEN",
+    "assertion": "First72 Product requires explicit user action Mark Complete and persisted resume/readback; trusted Actor binding to the specific user's step transition is a separate mandatory identity requirement, not proven by First72 static Claim/ActionCard construction, route userId or external URL opening.",
+    "root_element_candidate": "First72ActorScopedTaskCompletion",
+    "supporting_element_candidates": [
+      "AuthenticatedPrincipal",
+      "OwnedFirst72TaskPack",
+      "AuthorizedStepTransition",
+      "ExplicitCompletionIntent",
+      "PersistedTaskStateReadback"
+    ],
+    "element_qualification": "CANDIDATE_NOT_SAP_NOT_ROOT_ORACLE",
+    "owner_proposals": {
+      "principal": "Trusted authentication/session provider validates caller, independent of path userId",
+      "task_pack": "First72 task state and per-user ownership policy",
+      "state_transition": "Authorized lifecycle producer and persistence owner",
+      "external_world": "External service provider or user's separate verified witness only for actual outside-world task truth"
+    },
+    "minimum_inputs": [
+      "Trusted principal context—not userId path alone",
+      "TaskPack owner and stepId",
+      "Explicit MarkComplete confirmation/event",
+      "Current persisted task state revision"
+    ],
+    "typed_candidate_outcomes": [
+      "ACK_PERSISTED_DONE",
+      "DENIED_CROSS_USER",
+      "DENIED_NO_CONFIRMATION",
+      "STALE_STATE",
+      "UNKNOWN_EXTERNAL_WORLD_RESULT"
+    ],
+    "scope_limit": "Static Product completion/resume intent is source-pinned; actual principal verification, API permission and persisted DONE after reload remain unproven until correct implementation evidence."
+  },
+  "competency_questions": [
+    {
+      "id": "CQ-XC-R16-POS",
+      "intent": "When a verified owner explicitly confirms a specific permitted step, does persisted DONE read back as that same authenticated user's progress after reload?",
+      "evidence_status": "TEST_PLAN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "id": "CQ-XC-R16-NEG-ACTOR",
+      "intent": "If route /api/task/packs/:userId/steps/:stepId/transition names a different userId from trusted principal, does transition deny without writes?",
+      "evidence_status": "TEST_PLAN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "id": "CQ-XC-R16-NEG-HANDOFF",
+      "intent": "Does merely opening external URL/map or saving ActionCard remain noncompletion without explicit MarkComplete event?",
+      "evidence_status": "TEST_PLAN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "id": "CQ-XC-R16-UNKNOWN",
+      "intent": "Does local user-declared DONE avoid claiming third-party SIM, legal registration, financial transaction or physical journey really happened absent external verification?",
+      "evidence_status": "TEST_PLAN_ONLY_NOT_EXECUTED"
+    }
+  ],
+  "invalidation": {
+    "upstream": [
+      "Principal/session binding",
+      "TaskPack ownership",
+      "StepId",
+      "completion event",
+      "task state version"
+    ],
+    "affected": [
+      "AuthorizedStepTransition",
+      "PersistedTaskStateReadback",
+      "XC03 downstream outcome Claim"
+    ],
+    "preserve": [
+      "Original XC01/02 and bounded XC03 static Claim observation",
+      "Prior R5 source repair evidence",
+      "Historic five bounded reviewer Gate receipts"
+    ]
+  },
+  "gate_impact": {
+    "G1": "Existing source Product intent remains valid",
+    "G2": "User-completion behavior separate from presentation/handoff",
+    "G3": "Authenticate Actor vs task state owner and external task fact owner",
+    "G4": "Cross-user/forged path negative, explicit completion positive and external UNKNOWN",
+    "G5": "Bounded readiness without asserting actual API authorization or persisted readback"
+  },
+  "validation_receipt": {
+    "source_blobs_read": "PREVIOUSLY_VERIFIED_ORIGINAL_R15",
+    "native_test": "NOT_RUN_NO_SOURCE_CODE_CHANGED",
+    "real_actor_authorization": "NOT_ATTESTED",
+    "semantic_independent_review": "PENDING_NEW_EXACT_SHA",
+    "formal_B5": "NOT_SIGNED",
+    "formal_SAP_K5": "NOT_GRANTED"
+  }
+}
