@@ -1,0 +1,134 @@
+{
+  "schema": "die/dke9-r57-original-project-publisher-scope-and-modeling-experience/v1",
+  "id": "DKE9-XP-XCROSSIFY-R57-EDITION-ORACLE",
+  "project": "xcrossify",
+  "date": "2026-11-13",
+  "theme": "MYCO_ENTITY_STATUS_VS_ACTIVITY_PERMITS_AND_WORK_ELIGIBILITY",
+  "sourceLineage": {
+    "sourceOwner": "#8",
+    "r76": {
+      "repo": "kaicreator-mm/domain-intelligence-engineering",
+      "commit": "68f8eb3472428569ac2ad429bba49d64f869a7df",
+      "path": "portfolio/preparation/PRIMARY_PUBLISHER_SOURCE_BOUNDARIES_R76_20261113.json",
+      "gitBlob": "5698719d3b7e3a702438b23646e9a432a9d3efc2",
+      "sourceMinimalClaimId": "R76-DRAFT-XCROSSIFY-REGISTRY",
+      "qualification": "AUTHOR_DRAFT_REFERENCE_ONLY"
+    },
+    "original": {
+      "repo": "kaicreator-mm/xcrossify",
+      "exactHEAD": "af474a61a38b863c21b77a202a579bd3bba4d942",
+      "claimIDs": [
+        "XC01",
+        "XC02",
+        "XC03",
+        "XC-R16-ACTOR-CONFIRMED-DONE-PRODUCT-NEED"
+      ]
+    },
+    "publisher": [
+      {
+        "id": "R76-XCROSSIFY-MYCO",
+        "edition": "Live registry documentation snapshot accessed 2026-11-13; no immutable edition",
+        "issuer": "DICA, Myanmar",
+        "work": "Myanmar Companies Online public registry and About MyCO",
+        "scope": "Registered-entity records/registry workflow only; not all permits, tax status, immigration/work eligibility, service availability or operational compliance.",
+        "rights": "Public search does not grant unrestricted scraping/bulk redistribution; extracts may be purchased and reuse terms require verification.",
+        "url": "https://myco.dica.gov.mm/public/help.aspx?cn=AboutFilingOffice"
+      }
+    ]
+  },
+  "originalDomainRoles": {
+    "objects": [
+      "CompanyRegistration",
+      "RegistryExtract",
+      "BusinessPermit",
+      "WorkPermit",
+      "OfficialAcceptanceReceipt"
+    ],
+    "oracleRequired": "LOCAL_COMPETENT_REGISTRY_AND_PERMITTING_ORACLE",
+    "sourcePositive": "MyCO is official company registry for registration scope; dynamic docs not immutable edition"
+  },
+  "hypothesis": "A source publisher record alone proves current MYCO_ENTITY_STATUS_VS_ACTIVITY_PERMITS_AND_WORK_ELIGIBILITY business correctness, permissions and actual outcome.",
+  "alternatives": [
+    {
+      "id": "A",
+      "approach": "Accept publisher edition/title as full domain truth",
+      "decision": "REJECT",
+      "why": "Publisher scope cannot prove live business event or permission"
+    },
+    {
+      "id": "B",
+      "approach": "Block any candidate DKE modelling before B5",
+      "decision": "REJECT",
+      "why": "Does not improve evidence-directed model refinement"
+    },
+    {
+      "id": "C",
+      "approach": "Split exact publisher release and model business outcome, issuer, jurisdiction, rights and independent verification",
+      "decision": "AUTHOR_SELECT",
+      "why": "Preserves limited real source facts without auto-certification"
+    }
+  ],
+  "observedPositive": "MyCO is official company registry for registration scope; dynamic docs not immutable edition",
+  "negativeCounterexample": "Company is registered while sector license or local work eligibility expired",
+  "unknownAndRightsBoundary": "Search/register record does not prove entire Myanmar regulatory compliance or reuse permission",
+  "knowledgeEvolution": "Changed publisher edition/rights narrows to the affected original source-linked Element/SAP/Blueprint, with no propagation to other 13 project models.",
+  "elementSplitCounterexample": "A single global status Element would conflate 'DICA/MyCO registered entity status' with 'immigration/work eligibility under current jurisdiction' despite separate issuing entities, dates and falsifiers.",
+  "recursiveElementCandidates": [
+    {
+      "name": "DICA/MyCO registered entity status",
+      "depth": 1,
+      "reviewStatus": "OFFICIAL_REFERENCE_SCOPE_ONLY"
+    },
+    {
+      "name": "sector activity-specific permits",
+      "depth": 1,
+      "reviewStatus": "OFFICIAL_REFERENCE_SCOPE_ONLY"
+    },
+    {
+      "name": "immigration/work eligibility under current jurisdiction",
+      "depth": 2,
+      "reviewStatus": "UNKNOWN_FIELD_ORACLE"
+    },
+    {
+      "name": "actual signed business transaction and evidence",
+      "depth": 2,
+      "reviewStatus": "UNKNOWN_FIELD_ORACLE"
+    }
+  ],
+  "positiveCase": {
+    "input": "MyCO is official company registry for registration scope; dynamic docs not immutable edition",
+    "expected": "SCOPED_PUBLISHER_REFERENCE_ONLY"
+  },
+  "negativeCase": {
+    "input": "Company is registered while sector license or local work eligibility expired",
+    "expected": "REJECT_BUSINESS_REALITY_AUTO_PROMOTION"
+  },
+  "unknownCase": {
+    "input": "Search/register record does not prove entire Myanmar regulatory compliance or reuse permission",
+    "expected": "UNKNOWN_HOLD_EXTERNAL_REALITY_AND_RIGHTS"
+  },
+  "staleCase": {
+    "input": "publisher edition, rightsholder or original normative Product changes",
+    "expected": "REPIN_AFFECTED_SOURCE_AND_REQUALIFY_DEPENDENT_SAP"
+  },
+  "reuseMethod": {
+    "handoff": "#24",
+    "method": "EXISTING_TRUST_BOUNDARY_PROOF_LADDER",
+    "noDuplicateCandidate": true
+  },
+  "improvement": "Review actual original Product/Code/Test and case-specific external issuer; challenge one real positive and negative case, plus UNKNOWN/STALE, with qualified independent Oracle; keep #8 B5/rights as separate owner step.",
+  "limitations": [
+    "No original business Native executed",
+    "No professional Oracle engaged",
+    "No work-specific license obtained",
+    "No #8 formal Source B5 accepted",
+    "No Function/ECP/AOT/SDK/Runtime implementation",
+    "Not a formal Domain App Blueprint acceptance"
+  ],
+  "qualification": {
+    "sourceB5": false,
+    "qualifiedOriginalSAP": 0,
+    "domainAppRefactorReady": false
+  },
+  "experienceNotExtraGate": true
+}
