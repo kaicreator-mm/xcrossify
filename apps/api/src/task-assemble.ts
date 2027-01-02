@@ -34,6 +34,7 @@ import {
   assembleGetToDestinationStep,
   FIRST72_SITUATION_RELEVANT_TOPICS,
   FIRST72_STEP_IDS,
+  first72CardIsPresentableAsCurrent,
   parseFirst72CommunicateInput,
   type EvidenceRef,
   type First72BoundActionCard,
@@ -217,11 +218,14 @@ function stepView(step: TaskStep): Record<string, unknown> {
   };
 }
 
-function cardView(bound: First72BoundActionCard): Record<string, unknown> {
+function cardView(bound: First72BoundActionCard, now: Date): Record<string, unknown> {
   return {
     templateId: bound.templateId,
     stepId: bound.stepId,
     status: bound.status,
+    // Domain knowledge owns currentness. BOUND alone is not a freshness/authority proof.
+    // This is presentation eligibility only, NOT permission to mark the step DONE.
+    presentableAsCurrent: first72CardIsPresentableAsCurrent(bound, now),
     unfilledSlots: [...bound.unfilledSlots],
     card: {
       id: bound.card.id,
@@ -246,8 +250,8 @@ function claimsView(claims: First72ClaimReportSet): Record<string, unknown> {
   return { ok: claims.ok, failingClaimIds: [...claims.failingClaimIds] };
 }
 
-function cardsView(cards: readonly First72BoundActionCard[]): Record<string, unknown>[] {
-  return cards.map(cardView);
+function cardsView(cards: readonly First72BoundActionCard[], now: Date): Record<string, unknown>[] {
+  return cards.map((card) => cardView(card, now));
 }
 
 /** 结构化展示条目的白名单投影（entryKey/kind/value —— 语言中性 key + 运行时数据）。 */
@@ -318,7 +322,7 @@ async function assembleGetConnected(
         blockCode: value.completion.blockCode,
         blockMessageKey: value.completion.blockMessageKey,
       },
-      cards: cardsView(value.cards),
+      cards: cardsView(value.cards, args.now),
       claims: claimsView(value.claims),
     }),
   };
@@ -386,7 +390,7 @@ async function assembleGetToDestination(
       },
       // resolveFailure 的归一化失败码（provider 词表）不透出：resolution +
       // resolutionMessageKey 已承载任务级语义（PROVIDER_UNAVAILABLE → ASK_HUMAN）。
-      cards: cardsView(value.cards),
+      cards: cardsView(value.cards, args.now),
       claims: claimsView(value.claims),
     }),
   };
@@ -456,7 +460,7 @@ async function assembleMoney(
         kind: entry.kind,
         value: entry.value,
       })),
-      cards: cardsView(value.cards),
+      cards: cardsView(value.cards, args.now),
       claims: claimsView(value.claims),
     }),
   };
@@ -530,7 +534,7 @@ async function assembleCommunicate(
         rejectionMessageKey: value.delivery.rejectionMessageKey,
       },
       reference: { state: value.reference.state, messageKey: value.reference.messageKey },
-      cards: cardsView(value.cards),
+      cards: cardsView(value.cards, args.now),
       claims: claimsView(value.claims),
     }),
   };
@@ -590,7 +594,7 @@ async function assembleSituation(
         scopeMismatchCount: value.excluded.scopeMismatchCount,
       },
       evaluatedCount: value.evaluatedCount,
-      cards: cardsView(value.cards),
+      cards: cardsView(value.cards, args.now),
       claims: claimsView(value.claims),
     }),
   };

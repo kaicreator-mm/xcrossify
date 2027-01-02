@@ -1,0 +1,343 @@
+{
+  "schema": "devkit/dke-project-knowledge-pilot-r0",
+  "project": "xcrossify",
+  "as_of": "2026-11-11",
+  "authority_issue": "https://github.com/kaicreator-mm/devkit/issues/7",
+  "preparation_issue": "https://github.com/kaicreator-mm/devkit/issues/5",
+  "method_issue": "https://github.com/kaicreator-mm/domain-forge/issues/209",
+  "classification": "BOUNDED_FIRST72_XC01_33_AND_XC05_26_NATIVE_SCOPED_PASS_XC03_REAL_COMPLETION_PENDING",
+  "source_provenance": {
+    "source_revision": "90823b87c6c2197306d97cbe900bf5e32c3051cd",
+    "preparation_pr_head": "aa1addebecfbf46779758fd35f4940235de2af1e",
+    "packet_git_blob": "692ba651cf25d33d6c1c8f332457e53dfbef968a",
+    "handoff_git_blob": "f5fb4113a802bba060dbfe2ccc69def20a7167f0",
+    "source_refs": [
+      {
+        "path": "docs/v0.2.0/PRD.md",
+        "blob": "6e255d8bf434723fd639a416f15ef7a811c2f35d",
+        "kind": "PROJECT_POLICY"
+      },
+      {
+        "path": "packages/life-task/src/first-72-hours/checks.ts",
+        "blob": "df63d234d2175fd789a9afc79c88ea3c00d52de2",
+        "kind": "IMPLEMENTATION_BEHAVIOR"
+      },
+      {
+        "path": "packages/life-task/src/first-72-hours/pack.ts",
+        "blob": "d82d109ea672553ffcc3b3cbe5102d95a4b60696",
+        "kind": "IMPLEMENTATION_BEHAVIOR"
+      },
+      {
+        "path": "packages/life-task/src/first-72-hours/action-cards.ts",
+        "blob": "af05df115f4fed35d56294bf65352bf5f492fb50",
+        "kind": "IMPLEMENTATION_BEHAVIOR"
+      },
+      {
+        "path": "packages/life-task/src/first-72-hours/evidence.ts",
+        "blob": "5d48f727194c65b84b1322a6f62c1bad024ed969",
+        "kind": "IMPLEMENTATION_BEHAVIOR"
+      },
+      {
+        "path": "packages/life-task/src/task/state.ts",
+        "blob": "cf530ab8a75c734c8bb46b7529c5fca793e29760",
+        "kind": "IMPLEMENTATION_BEHAVIOR"
+      },
+      {
+        "path": "packages/life-task/tests/first-72-hours.test.ts",
+        "blob": "e50542be4180c352dd570bb4cbec44bf0824766f",
+        "kind": "TEST_DEFINITION_NOT_EXECUTION"
+      },
+      {
+        "path": "packages/life-task/tests/task-state.test.ts",
+        "blob": "04c765ec4e87aea54cca3a5f1591f6748882b29c",
+        "kind": "TEST_DEFINITION_NOT_EXECUTION"
+      }
+    ],
+    "cq1_independence_fixtures": {
+      "id": "XC01_REQUIRED_VS_OPTIONAL_EVIDENCE_SCOPE_NEGATIVES",
+      "original_checks_blob": "df63d234d2175fd789a9afc79c88ea3c00d52de2",
+      "original_evidence_blob": "5d48f727194c65b84b1322a6f62c1bad024ed969",
+      "original_requirement_blob": "../../evidence/requirement.ts",
+      "test_path": "packages/life-task/tests/first-72-hours.test.ts",
+      "test_commit": "5ce247194ba034aa4e6a50ba8326702fe81d0bc7",
+      "test_blob": "54047f81b7d104a5f5e61331934a7f68b4a51d79",
+      "tests_defined": 2,
+      "required_rate_negative": "With PAY evidence fresh and RATE missing, only first72.money.rate-current fails, all other distinct money claims pass, overall report.ok=false.",
+      "optional_exchange_location_negative": "Missing optional LOCATION evidence reports MISSING/unsatisfiedRequirementIds but ok=true and blockingRequirementIds=[]",
+      "external_outcome_scope": "Neither test confirms live Myanmar exchange rates, actual payment availability, UI display behavior, provider rights or user-confirmed external completion.",
+      "native": "NOT_RUN",
+      "independent_review": "NOT_RUN",
+      "owner_decision": "NOT_RUN"
+    },
+    "xc03_actual_consumer_trace": {
+      "finding_id": "XC03_ACTION_CARD_CONSUMER_AND_COMPLETION_PERSISTENCE_GAP",
+      "ui": {
+        "path": "apps/web/app/task/home-view.tsx",
+        "blob": "98f4bcca930c0b8fc79d9693da4e50a392b8c1bf",
+        "finding": "Home view renders task progress and destination entries only; StepAssembleDto.assembly is narrowed by readDestinationAssembly to resolution+entries; action cards/claims are ignored."
+      },
+      "api": {
+        "path": "apps/api/src/index.ts",
+        "blob": "056dd64cf83693a14fe14b0e184dd165bc73c8d1",
+        "finding": "POST /api/task/packs/:userId/steps/:stepId/assemble returns task projection; separate generic transition endpoint accepts target state and calls TaskRepository.transitionTaskStep."
+      },
+      "state": {
+        "path": "packages/life-task/src/task/state.ts",
+        "blob": "cf530ab8a75c734c8bb46b7529c5fca793e29760",
+        "finding": "State machine only permits TODO->IN_PROGRESS/BLOCKED and IN_PROGRESS->DONE/BLOCKED; no automatic OPEN_URL->DONE transition exists."
+      },
+      "actionCards": {
+        "path": "packages/life-task/src/first-72-hours/action-cards.ts",
+        "blob": "af05df115f4fed35d56294bf65352bf5f492fb50",
+        "finding": "Each step has explicit MARK_COMPLETE template card; OPEN_URL is a handoff action and card is data only."
+      },
+      "actionCardContract": {
+        "path": "packages/life-task/src/action-card/schema.ts",
+        "blob": "f3a551ffd7f079a15e85c3486ddfcd22d32bdff4",
+        "finding": "Action payload defines OPEN_URL and MARK_COMPLETE; platform does not execute external actions."
+      },
+      "taskApiTests": {
+        "path": "apps/api/tests/task-api.test.ts",
+        "blob": "5240702742f9e62231f75271c5a39d5b647dada6",
+        "finding": "Tests cover explicit generic IN_PROGRESS->DONE transition but do not bind it to action-card click, user confirmation event or external outcome receipt."
+      },
+      "decision": "No source evidence that opening URL automatically marks DONE. Conversely no UI action-card renderer/dispatcher or persisted MARK_COMPLETE click flow is present in the inspected Web consumer. Generic transition can mark DONE after IN_PROGRESS, but it is not tied to external action/effect.",
+      "owner_needed": "Decide whether explicit user confirmation alone is sufficient for First72 step completion, or whether selected steps require action-specific evidence/receipt; then define the P4-05 workspace consumer."
+    },
+    "xc05_domain_currentness_projection": {
+      "head_before": "41c16ea75045137bc5e91e99095345d6b4a414d1",
+      "api": "apps/api/src/task-assemble.ts",
+      "api_blob": "7225e9ab536484b9d2697d762ae3d3934034a7e9",
+      "test": "apps/api/tests/task-composition.test.ts",
+      "test_blob": "7f4f849afacdb5b38ac4be73a735337805bdea1f",
+      "domain_owner": "first72CardIsPresentableAsCurrent() from @xcrossify/life-task",
+      "semantics": "API serializes status plus domain-owned presentableAsCurrent computed at request now for all five First72 step assemblies; BOUND alone is not currentness; a true presentation value is not permission to complete or proof of external execution",
+      "negative_definitions": [
+        "GET_CONNECTED three PLACEHOLDER cards cannot present as current while bounded MARK_COMPLETE is renderable",
+        "MONEY RATE card with absent numeric source remains PLACEHOLDER and presentableAsCurrent=false",
+        "assemble alone leaves GET_CONNECTED TODO; it is not MARK_COMPLETE persistence"
+      ],
+      "native": "NOT_RUN",
+      "independent": "NOT_RUN",
+      "owner": "PENDING",
+      "runtime_code_changed": true,
+      "external_effect_changed": false
+    }
+  },
+  "knowledge_scope": {
+    "included": "First72 foreign arrival tasks, per-claim evidence/freshness, readiness, handoff versus user-verified completion",
+    "excluded": "Authoritative Myanmar live regulation, real provider availability, CLP place facts, generalized cross-app verified task completion, OS effect execution"
+  },
+  "claim_assessments": [
+    {
+      "id": "XC01",
+      "kind": "IMPLEMENTATION_BEHAVIOR",
+      "status": "XC01_TWO_NEGATIVE_DEFINITIONS_NATIVE_33_OF_33_PASS",
+      "scoped_statement": "evaluateFirst72Claims returns individual per-claim failures and failingClaimIds without short-circuiting; a failed optional-evidence claim must not imply unrelated claims individually failed.",
+      "source_paths": [
+        "packages/life-task/src/first-72-hours/checks.ts",
+        "packages/life-task/tests/first-72-hours.test.ts"
+      ],
+      "counterexample": "aggregate report.ok=false cannot be used as all-claim rejection when only one unrelated optional claim failed",
+      "needs": [
+        "Run actual targeted First72 tests at latest exact SHA",
+        "Check any consumer maps aggregate report.ok to suppress independently passing claim reports; do not claim UI parity from library-only tests"
+      ]
+    },
+    {
+      "id": "XC02",
+      "kind": "IMPLEMENTATION_BEHAVIOR_AND_PROJECT_POLICY",
+      "status": "BOUNDED_TEXT_CORROBORATION_ONLY",
+      "scoped_statement": "First72 evidence requirements pin limited freshness ranges (e.g. MONEY RATE <=2d, SITUATION <=1d) and test definitions include stale/unknown evidence negatives; neither asserts actual Myanmar live truth.",
+      "source_paths": [
+        "packages/life-task/src/first-72-hours/evidence.ts",
+        "packages/life-task/src/first-72-hours/checks.ts",
+        "packages/life-task/tests/first-72-hours.test.ts"
+      ],
+      "counterexample": "A fresh timestamp on untrusted or wrong-location source cannot establish applicability or legal validity",
+      "needs": [
+        "Execute source-kind/time/location mismatch fixtures",
+        "Review consumer's currentness display and external provenance/rights"
+      ]
+    },
+    {
+      "id": "XC03",
+      "kind": "PROJECT_POLICY_WITH_UNVERIFIED_IMPLEMENTATION_SEAM",
+      "status": "SOURCE_TRACE_CONFIRMS_NO_WEB_ACTION_CARD_CONSUMER_OR_MARK_COMPLETE_DISPATCHER",
+      "scoped_statement": "The library/API define OPEN_URL handoff and a separate MARK_COMPLETE card; source trace confirms no Web action-card renderer/dispatcher or persisted MARK_COMPLETE click flow. Opening a URL does not auto-mark DONE; a generic state transition endpoint can mark DONE after IN_PROGRESS but is not bound to a card or external effect receipt.",
+      "source_paths": [
+        "docs/v0.2.0/PRD.md",
+        "packages/life-task/src/first-72-hours/pack.ts",
+        "packages/life-task/src/first-72-hours/action-cards.ts",
+        "packages/life-task/src/task/state.ts",
+        "packages/life-task/tests/task-state.test.ts"
+      ],
+      "counterexample": "OPEN_URL is fired and application marks DONE without a user confirmation event; generic state transition tests do not establish event origin",
+      "needs": [
+        "Product Owner decides whether explicit user confirmation suffices or action-specific evidence/receipt is required",
+        "Implement/verify P4-05 workspace consumer rendering ActionCards, OPEN_URL handoff and explicit MARK_COMPLETE persistence",
+        "Only then run OPEN_URL-without-confirmation negative through real UI/action path"
+      ]
+    }
+  ],
+  "relation_candidate": {
+    "id": "R-XC-01",
+    "subject": "First72.ActionCard.Handoff",
+    "predicate": "does_not_imply",
+    "object": "TaskStep.UserConfirmedCompletion",
+    "authority": "XCrossify owns task/step policy; CLP owns place facts; external app/service owns actual service outcomes",
+    "status": "PROJECT_POLICY_CANDIDATE_WITH_RUNTIME_SEAM_OPEN",
+    "source_paths": [
+      "docs/v0.2.0/PRD.md",
+      "packages/life-task/src/first-72-hours/pack.ts",
+      "packages/life-task/src/first-72-hours/action-cards.ts"
+    ]
+  },
+  "element_strategy_candidates": [
+    {
+      "id": "A",
+      "root": "ForeignArrivalFirst72",
+      "children": [
+        "TaskIntentAndPrerequisite",
+        "EvidenceScopedClaim",
+        "ExternalHandoff",
+        "UserConfirmedTaskCompletion"
+      ],
+      "global_semantic_element": null,
+      "ownership": [
+        "EvidenceScopedClaim owns freshness/negative CQ",
+        "ExternalHandoff cannot automatically own completion",
+        "Completion owns confirmed event and correction history"
+      ],
+      "status": "STRUCTURAL_PROPOSAL"
+    },
+    {
+      "id": "B",
+      "root": "ForeignLifeTask",
+      "children": [
+        "First72EntryPlan",
+        "ScopedClaimsAndApplicability"
+      ],
+      "separate_contexts": [
+        "EvidenceAndFreshness",
+        "ExternalActionHandoff",
+        "CompletionConfirmation"
+      ],
+      "global_semantic_element": "HandoffDoesNotImplyCompletion (conditional after cross-Context negative proof)",
+      "ownership": [
+        "Independent Currentness authority stays with evidence provider",
+        "No generalized completion invariant without demonstrated shared applicability"
+      ],
+      "status": "COMPETING_PROPOSAL_UNQUALIFIED"
+    }
+  ],
+  "cq_worklist": [
+    {
+      "id": "CQ1",
+      "owner_candidate": "EvidenceScopedClaim",
+      "positive": "one optional missing evidence causes only affected claim to fail, unaffected claim remains eligible",
+      "negative": "aggregate report false causes all independently passing claims to be suppressed",
+      "status": "TWO_SCOPED_NEGATIVE_DEFINITIONS_NATIVE_33_OF_33_PASS",
+      "evidence_test_blob": "54047f81b7d104a5f5e61331934a7f68b4a51d79"
+    },
+    {
+      "id": "CQ2",
+      "owner_candidate": "EvidenceAndFreshness",
+      "positive": "fresh source with matching kind, scope and provenance is eligible within declared context",
+      "negative": "unknown observedAt or expired RATE/SITUATION or mismatched location is not presented as current",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "CQ3",
+      "owner_candidate": "CompletionConfirmation",
+      "positive": "explicit user confirmation after external handoff is linked to correct step/effect boundary",
+      "negative": "OPEN_URL alone must not auto-transition to DONE; generic transition endpoint is not proof of an action-card click or external effect receipt",
+      "status": "SOURCE_TRACE_CONFIRMS_NO_ACTION_DISPATCHER; OWNER_SEMANTICS_AND_P4_05_CONSUMER_PENDING"
+    },
+    {
+      "id": "CQ4",
+      "owner_candidate": "ActionCardWebConsumer",
+      "positive": "Web renders assembled action cards; OPEN_URL opens only the declared URL; MARK_COMPLETE is a separate explicit user action persisted against the correct task step",
+      "negative": "Action cards in API assembly are ignored by current home-view; no action dispatcher or persisted MARK_COMPLETE click flow exists; opening URL alone must not mark DONE",
+      "status": "SOURCE_TRACE_CONFIRMS_WEB_CONSUMER_ABSENT_OWNER_SCOPE_DECISION_REQUIRED"
+    },
+    {
+      "id": "CQ5",
+      "owner_candidate": "ActionCardCurrentnessProjection",
+      "positive": "API assembly presents only Domain-evaluated currentness as a boolean; BOUND MARK_COMPLETE may be displayed but never automatically mutates a task state; valid domain evidence can be re-evaluated against request-time now",
+      "negative": "PLACEHOLDER (including no external RATE number) falsely appears presentable just because an action kind is syntactically valid; a visible OPEN_URL or MARK_COMPLETE card is treated as a persisted user click or completion permission",
+      "status": "SCOPED_TECHNICAL_NATIVE_RECEIPT_AVAILABLE_FORMAL_CQ_ORACLE_NOT_GRANTED",
+      "source": "apps/api/src/task-assemble.ts",
+      "source_blob": "7225e9ab536484b9d2697d762ae3d3934034a7e9",
+      "test": "apps/api/tests/task-composition.test.ts",
+      "test_blob": "7f4f849afacdb5b38ac4be73a735337805bdea1f",
+      "owner_boundary": "PRESENTABLE_AS_CURRENT_NOT_COMPLETE_AUTHORITY"
+    }
+  ],
+  "incremental_invalidation_proposal": {
+    "changes": [
+      "evidence freshness maxAgeDays/source kind/location applicability",
+      "First72 claim composition/aggregate report consumer mapping",
+      "task state transitions or action dispatcher MARK_COMPLETE/OPEN_URL"
+    ],
+    "candidate_stale": [
+      "XC01/XC02/XC03",
+      "R-XC-01",
+      "per-claim validators/hand-off ownership",
+      "CQ1/CQ2/CQ3"
+    ],
+    "reverse_dependency_validation": "NOT_RUN"
+  },
+  "qualification": {
+    "formal_preparation_G5_accepted": false,
+    "independent_source_critic": "NOT_RUN",
+    "native_negative_tests_run": true,
+    "owner_review_decision": "NOT_RUN",
+    "external_oracle": "NOT_ASSIGNED",
+    "source_rights": "UNKNOWN_EXTERNAL_ONLY_FIRST_PARTY_SCOPED",
+    "sap_qualified": false,
+    "dis_handoff": "NOT_ALLOWED",
+    "native_tests_executed": true,
+    "native_scope": "XC01_33_NATIVE_PLUS_XC05_26_NATIVE_SCOPED",
+    "native_unrun_scope": "XC03_REAL_WEB_ACTION_DISPATCH_PERSISTED_DONE_AND_OWNER_POLICY"
+  },
+  "next_action": "XC01 33/33 and XC05 26/26 API Native/TypeScript already PASS at tested old source HEAD; no repeat for docs-only source. XC03 ActionCard Web dispatch→authenticated API mutation→persisted DONE/readback is NOT_IMPLEMENTED, Owner must define actual user-confirmed completion vs external effect. Current placeholder/rate evidence remains fail-closed. Independent K4a, Owner, real end-to-end function before K5/SAP.",
+  "native_execution": {
+    "state": "PARTIAL_NATIVE_PASS",
+    "tested_exact_head": "de54aebc2bdbb6f14c19daa733750c3ee22525a3",
+    "receipt": "https://github.com/kaicreator-mm/xcrossify/pull/3#issuecomment-6784432626",
+    "environment": "Windows Git Bash, Node 24.21.0, pnpm 11.20.0",
+    "prerequisite": "pnpm prisma:generate EXIT=0 in fresh worktree",
+    "focused": "pnpm test packages/life-task/tests/first-72-hours.test.ts: 33/33 PASS EXIT=0",
+    "typecheck": "pnpm typecheck EXIT=0",
+    "full": "1425 PASS / 96 SKIP, EXIT=0",
+    "command_caveat": "pnpm 11 forwards -- to script; use pnpm test <file> without -- for filtering",
+    "independent": "NOT_RUN",
+    "owner": "NOT_RUN",
+    "remaining": "XC03 actual UI/action dispatcher OPEN_URL -> persisted DONE not audited"
+  },
+  "evidence_sync": {
+    "source_candidate_updated_from_native_receipt": true,
+    "tested_exact_head": "de54aebc2bdbb6f14c19daa733750c3ee22525a3",
+    "source_and_test_blobs_unchanged": true,
+    "scope": "DOCS_ONLY_QUALIFICATION_RECEIPT_SYNC"
+  },
+  "next": "XC01 33/33 and XC05 26/26 plus typecheck have real native receipts, no need repeat unchanged tests. Remaining genuine Product missing journey: XC03 action-card renderer/dispatcher, authenticated user-confirmed MARK_COMPLETE API, durable task DONE readback and denial/replay negatives, only after Owner defines what completion means. Distinct isolated K4a and K4c Owner required; no SAP.",
+  "native_reconciliation_r8": {
+    "output_label": "DIE_DKE14_R8_SOURCE_NATIVE_RECEIPT_SYNC",
+    "tested_exact_head": "a76ede419ad3de5b2365fa552b725146223498d1",
+    "source_receipt": "https://github.com/kaicreator-mm/xcrossify/issues/2#issuecomment-6805670890",
+    "technical_native_scope": "XC05 First72 API task-composition 26/26 + typecheck EXIT0, XC01 earlier 33/33; real XC03 UI->API->persisted DONE NOT_DONE",
+    "execution_status": "SCOPED_NATIVE_PASS_LIMITED",
+    "qualification_impact": "K4B_SCOPED_TECHNICAL_EVIDENCE_ONLY",
+    "independent_k4a": "NOT_GRANTED_BY_THIS_SYNC",
+    "owner_k4c": "NOT_GRANTED",
+    "formal_cq_semantic_oracle": "NOT_GRANTED",
+    "g5": "NOT_GRANTED",
+    "k5_sap": "NOT_QUALIFIED",
+    "closure": "NOT_QUALIFIED",
+    "note": "No native execution this GitHub metadata sync; receipt is previously executed at pinned code/source; immutable tested-head remains distinct from new docs-only head.",
+    "product_aligned_followup": "Tested scoped native receipt != Product release nor SAP; see next_action for current unresolved constraints.",
+    "stale_next_field_corrected": true
+  }
+}
